@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: cnr-ai-empowerment-deck
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .

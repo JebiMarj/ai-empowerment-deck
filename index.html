@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Empowerment for Cleaning-Business VAs · Create &amp; Reach VA Training</title>
+<meta name="description" content="Interactive training deck: using ChatGPT and Claude for efficiency and effectiveness in US cleaning-business VA work." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#060b17; --navy:#0a1325; --navy2:#0e1a33;
+  --panel:rgba(148,163,184,.055); --panel2:rgba(148,163,184,.09);
+  --line:rgba(148,163,184,.16); --line2:rgba(148,163,184,.28);
+  --text:#e8eef8; --muted:#9aa9c0; --dim:#6b7a92;
+  --em:#10b981; --teal:#14b8a6; --cyan:#67e8f9; --amber:#fbbf24; --rose:#fb7185; --violet:#a78bfa;
+  --gpt:#10b981; --claude:#f59e0b;
+  --head:"Space Grotesk","Segoe UI",system-ui,-apple-system,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --bar:76px; --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--body);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+
+/* ===== global backdrop ===== */
+.backdrop{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.backdrop .grid{position:absolute;inset:-80px;background-image:linear-gradient(rgba(103,232,249,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(103,232,249,.05) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 30%,transparent 80%);animation:gridMove 26s linear infinite}
+@keyframes gridMove{to{transform:translate(64px,64px)}}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;animation:float 18s ease-in-out infinite}
+.orb.a{width:560px;height:560px;background:#0f766e;top:-160px;left:-120px}
+.orb.b{width:520px;height:520px;background:#1e3a8a;bottom:-200px;right:-120px;animation-delay:-6s}
+.orb.c{width:360px;height:360px;background:#b45309;top:40%;left:60%;opacity:.14;animation-delay:-11s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.08)}}
+
+/* ===== progress ===== */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:50;background:linear-gradient(90deg,var(--em),var(--cyan),var(--amber));box-shadow:0 0 14px rgba(103,232,249,.6);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+
+/* ===== stage ===== */
+#viewport{position:fixed;top:0;left:0;right:0;bottom:var(--bar);z-index:1}
+#stage{position:absolute;width:1600px;height:840px;transform-origin:0 0}
+.slide{position:absolute;inset:0;padding:46px 84px 40px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateX(60px) scale(.985);transition:opacity .55s ease,transform .65s cubic-bezier(.2,.8,.2,1),visibility 0s linear .65s}
+.slide.past{transform:translateX(-60px) scale(.985)}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .55s ease,transform .65s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.rv{opacity:0}
+.slide.active .rv{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 70ms + 120ms)}
+@keyframes rise{from{opacity:0;transform:translateY(22px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+
+/* ===== type ===== */
+.head{margin-bottom:26px;flex:none}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 14px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+.eyebrow b{font-family:var(--mono);font-weight:500;color:var(--bg);background:var(--cyan);padding:5px 8px;border-radius:6px;letter-spacing:0}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.02em}
+h2{font-size:46px;line-height:1.08;font-weight:700;margin-top:14px}
+h2 em,h1 em{font-style:normal;background:linear-gradient(90deg,var(--em),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{margin-top:12px;font-size:20px;line-height:1.5;color:var(--muted);max-width:1180px}
+h3{font-size:22px;font-weight:600}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono)}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;gap:22px}
+
+/* ===== cards ===== */
+.card{background:linear-gradient(180deg,rgba(148,163,184,.075),rgba(148,163,184,.03));border:1px solid var(--line);border-radius:var(--r);padding:24px 26px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);position:relative}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(255,255,255,.14),transparent 40%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid var(--line2);background:var(--panel)}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.list{list-style:none;display:flex;flex-direction:column;gap:11px}
+.list li{display:flex;gap:12px;font-size:18px;line-height:1.4}
+.list li::before{content:"";flex:none;width:7px;height:7px;margin-top:9px;border-radius:2px;background:var(--c,var(--em));transform:rotate(45deg)}
+.icon{width:46px;height:46px;flex:none;border-radius:13px;display:grid;place-items:center;font-size:22px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35)}
+
+/* prompt box + copy */
+.prompt{position:relative;background:rgba(2,6,16,.65);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px;font:400 15px/1.6 var(--mono);color:#cfe3f1;white-space:pre-wrap;word-break:break-word}
+.prompt .ph{color:var(--amber)}
+.copy{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:10px;font-size:14px;font-weight:600;background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.45);color:#a7f3d0;transition:all .2s}
+.copy:hover{background:rgba(16,185,129,.26);transform:translateY(-1px)}
+.copy.done{background:var(--em);color:#04121a;border-color:var(--em)}
+.row{display:flex;align-items:center;gap:12px}
+.between{justify-content:space-between}
+
+/* ===== bottom bar ===== */
+#bar{position:fixed;left:0;right:0;bottom:0;height:var(--bar);z-index:40;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:linear-gradient(180deg,rgba(6,11,23,.4),rgba(6,11,23,.92));border-top:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);min-width:260px}
+.logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:700 13px var(--head);color:#04121a;background:linear-gradient(135deg,var(--em),var(--cyan))}
+.brand strong{color:var(--text);font-weight:600}
+.nav{display:flex;align-items:center;gap:14px}
+.navbtn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border-radius:12px;font-weight:600;font-size:15px;border:1px solid var(--line2);background:var(--panel);transition:all .2s}
+.navbtn:hover:not(:disabled){border-color:var(--cyan);background:rgba(103,232,249,.08);transform:translateY(-1px)}
+.navbtn.primary{background:linear-gradient(135deg,var(--em),var(--teal));color:#03121a;border-color:transparent;box-shadow:0 6px 24px rgba(16,185,129,.3)}
+.navbtn.primary:hover:not(:disabled){filter:brightness(1.1);box-shadow:0 8px 30px rgba(16,185,129,.45)}
+.navbtn:disabled{opacity:.35;cursor:not-allowed}
+#counter{font:500 16px var(--mono);min-width:92px;text-align:center;color:var(--muted)}
+#counter b{color:var(--text);font-weight:500}
+.tools{display:flex;gap:8px;min-width:260px;justify-content:flex-end}
+.iconbtn{height:42px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:var(--panel);display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);transition:all .2s}
+.iconbtn:hover{color:var(--text);border-color:var(--line2)}
+.kbd{font:500 11px var(--mono);padding:2px 6px;border-radius:5px;border:1px solid var(--line2);color:var(--dim)}
+
+/* ===== overview drawer ===== */
+#overview{position:fixed;inset:0;z-index:60;background:rgba(3,7,15,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+#overview.open{opacity:1;visibility:visible;transition:opacity .35s}
+.drawer{position:absolute;top:0;right:0;bottom:0;width:min(560px,100%);background:linear-gradient(180deg,#0b1529,#070d1b);border-left:1px solid var(--line);padding:30px 28px;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:18px;overflow-y:auto}
+#overview.open .drawer{transform:none}
+.drawer h3{font-size:24px}
+.ovlist{display:flex;flex-direction:column;gap:8px}
+.ovitem{display:flex;align-items:center;gap:16px;text-align:left;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);transition:all .2s;opacity:0;transform:translateX(24px)}
+#overview.open .ovitem{opacity:1;transform:none;transition:all .4s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*30ms + 100ms)}
+.ovitem:hover{border-color:var(--cyan);background:rgba(103,232,249,.07)}
+.ovitem.cur{border-color:var(--em);background:rgba(16,185,129,.1)}
+.ovitem .n{font:500 14px var(--mono);color:var(--cyan);width:28px}
+.ovitem .t{font-size:15px;font-weight:500;line-height:1.35}
+.closebtn{margin-left:auto}
+
+/* ===== toast ===== */
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);z-index:70;padding:10px 18px;border-radius:12px;background:var(--em);color:#03121a;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:all .3s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* =================== SLIDE 1 =================== */
+.s1{justify-content:center;align-items:flex-start;padding-left:110px;overflow:hidden}
+.s1 .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(16,185,129,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(16,185,129,.09) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 55% 70% at 72% 50%,#000,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 55% 70% at 72% 50%,#000,transparent 75%);animation:gridMove 14s linear infinite;pointer-events:none}
+.s1 .glow{position:absolute;width:680px;height:680px;right:-60px;top:60px;border-radius:50%;background:radial-gradient(circle,rgba(20,184,166,.35),rgba(103,232,249,.08) 45%,transparent 70%);filter:blur(10px);animation:pulse 7s ease-in-out infinite;pointer-events:none}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.1);opacity:1}}
+.s1 .content{position:relative;z-index:2;max-width:980px}
+.s1 h1{font-size:76px;line-height:1.02;font-weight:700;margin:22px 0 22px}
+.s1 .sub{font-size:24px;color:var(--muted);line-height:1.5;max-width:820px}
+.s1 .chips{display:flex;gap:10px;margin:30px 0 40px;flex-wrap:wrap}
+.startbtn{display:inline-flex;align-items:center;gap:14px;height:62px;padding:0 30px;border-radius:16px;font:600 19px var(--body);color:#03121a;background:linear-gradient(135deg,var(--em),var(--cyan));box-shadow:0 10px 40px rgba(16,185,129,.35),inset 0 1px 0 rgba(255,255,255,.4);transition:all .25s}
+.startbtn:hover{transform:translateY(-2px);box-shadow:0 14px 50px rgba(103,232,249,.45)}
+.startbtn span{transition:transform .25s}
+.startbtn:hover span{transform:translateX(5px)}
+.s1 .orbit{position:absolute;right:150px;top:50%;width:420px;height:420px;margin-top:-210px;z-index:1}
+.orbit .ring{position:absolute;inset:0;border:1px dashed rgba(103,232,249,.25);border-radius:50%;animation:spin 40s linear infinite}
+.orbit .ring.r2{inset:70px;border-color:rgba(16,185,129,.3);animation-duration:28s;animation-direction:reverse}
+.orbit .core{position:absolute;inset:140px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#134e4a,#071827);border:1px solid rgba(103,232,249,.4);box-shadow:0 0 60px rgba(20,184,166,.4);font:700 34px var(--head)}
+.orbit .sat{position:absolute;padding:10px 16px;border-radius:12px;font-weight:600;font-size:15px;background:rgba(10,19,37,.85);border:1px solid var(--line2);white-space:nowrap}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orbit .sat.g{top:-10px;left:50%;transform:translateX(-50%);color:var(--gpt);border-color:rgba(16,185,129,.5)}
+.orbit .sat.c{bottom:-10px;left:50%;transform:translateX(-50%);color:var(--claude);border-color:rgba(245,158,11,.5)}
+.orbit .sat.e{left:-50px;top:50%;transform:translateY(-50%);color:var(--cyan)}
+.orbit .sat.f{right:-60px;top:50%;transform:translateY(-50%);color:#c4b5fd}
+
+/* =================== SLIDE 2 =================== */
+.duo{display:grid;grid-template-columns:1fr 84px 1fr;align-items:stretch;gap:0}
+.duo .card{padding:34px 36px}
+.duo .list{gap:16px}.duo .list li{font-size:20px}
+.s2 .body{gap:28px;justify-content:center}
+.duo .plus{display:grid;place-items:center}
+.duo .plus span{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:600 30px var(--head);background:linear-gradient(135deg,var(--em),var(--cyan));color:#03121a;box-shadow:0 0 30px rgba(103,232,249,.4)}
+.tag{font:600 13px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.duo h3{font-size:30px;margin:8px 0 16px}
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.checks .card{padding:22px 24px;display:flex;gap:14px;align-items:center;font-size:18px;line-height:1.35}
+.checks .q{font-family:var(--head);font-size:22px;color:var(--amber)}
+.banner{display:flex;align-items:center;gap:20px;padding:20px 28px;border-radius:var(--r);background:linear-gradient(90deg,rgba(16,185,129,.16),rgba(103,232,249,.08));border:1px solid rgba(16,185,129,.35);font-size:20px;line-height:1.45}
+.banner b{color:#a7f3d0}
+
+/* =================== SLIDE 3 =================== */
+.tools2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.tool{transition:all .45s cubic-bezier(.2,.8,.2,1)}
+.tool .top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.tool .badge{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font:700 18px var(--head);color:#03121a}
+.tool.gpt .badge{background:var(--gpt)} .tool.cl .badge{background:var(--claude)}
+.tool.gpt{--c:var(--gpt)} .tool.cl{--c:var(--claude)}
+.tool .list li{font-size:17px}
+.tool.pick{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 18px 60px -10px color-mix(in srgb,var(--c) 55%,transparent);transform:translateY(-4px)}
+.tool.dim{opacity:.42;filter:saturate(.5)}
+.tool .rec{margin-left:auto;opacity:0;transform:scale(.8);transition:all .35s;background:var(--c);color:#03121a;border:0}
+.tool.pick .rec{opacity:1;transform:none}
+.selector{display:flex;flex-direction:column;gap:14px}
+.tasks{display:flex;flex-wrap:wrap;gap:10px}
+.task{padding:11px 18px;border-radius:12px;border:1px solid var(--line2);background:var(--panel);font-size:16px;font-weight:500;transition:all .2s}
+.task:hover{border-color:var(--cyan);transform:translateY(-1px)}
+.task.on{background:rgba(103,232,249,.14);border-color:var(--cyan);color:#cffafe}
+.why{display:grid;grid-template-columns:240px 1fr 1fr;gap:22px;align-items:start;min-height:126px}
+.why .open{font:700 30px var(--head)}
+.why .k{font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.why p{font-size:17px;line-height:1.5}
+.fade{animation:fadeIn .45s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* =================== SLIDE 4 =================== */
+.s4grid{display:grid;grid-template-columns:430px 1fr;gap:28px;flex:1;min-height:0}
+.formula{display:flex;flex-direction:column;gap:12px}
+.fpart{display:flex;gap:16px;align-items:flex-start;padding:16px 20px;border-radius:14px;border:1px solid var(--line);background:var(--panel);border-left:4px solid var(--c)}
+.fpart .l{font:700 22px var(--head);color:var(--c);width:34px}
+.fpart h4{font:600 19px var(--head)}
+.fpart p{font-size:15.5px;color:var(--muted);line-height:1.45;margin-top:3px}
+.c-role{--c:var(--em)} .c-ctx{--c:var(--cyan)} .c-task{--c:var(--amber)} .c-fmt{--c:var(--violet)}
+.toggle{display:inline-flex;padding:5px;border-radius:14px;border:1px solid var(--line2);background:rgba(2,6,16,.5);position:relative}
+.toggle button{position:relative;z-index:1;padding:10px 22px;border-radius:10px;font-weight:600;font-size:15px;color:var(--muted);transition:color .3s}
+.toggle button.on{color:#03121a}
+.toggle .knob{position:absolute;top:5px;bottom:5px;left:5px;border-radius:10px;background:var(--rose);transition:all .4s cubic-bezier(.2,.8,.2,1)}
+.toggle.after .knob{background:var(--em)}
+.ba{display:flex;flex-direction:column;gap:16px;min-height:0}
+.ba .prompt{font-size:16px;line-height:1.65;min-height:0}
+.seg{border-radius:5px;padding:1px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.seg.r{background:rgba(16,185,129,.16);color:#a7f3d0}
+.seg.c{background:rgba(103,232,249,.13);color:#cffafe}
+.seg.t{background:rgba(251,191,36,.14);color:#fde68a}
+.seg.f{background:rgba(167,139,250,.16);color:#ddd6fe}
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.verdict .card{padding:14px 18px;font-size:16px;line-height:1.4}
+.verdict .card b{display:block;font-family:var(--head);font-size:17px;margin-bottom:4px}
+.bad b{color:var(--rose)} .good b{color:#6ee7b7}
+
+/* =================== SLIDE 5 =================== */
+.tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);padding-bottom:0}
+.tab{padding:13px 20px;font-weight:600;font-size:16px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s;display:flex;gap:10px;align-items:center}
+.tab:hover{color:var(--text)}
+.tab.on{color:var(--text);border-color:var(--em)}
+.tab .num{font:500 12px var(--mono);padding:3px 7px;border-radius:6px;background:var(--panel2)}
+.tab.on .num{background:var(--em);color:#03121a}
+.tabpanel{display:grid;grid-template-columns:420px 1fr;gap:26px;flex:1;min-height:0}
+.sample{display:flex;flex-direction:column;gap:12px}
+.sample .kv{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;font-size:16px;line-height:1.4}
+.sample .kv span:nth-child(odd){color:var(--dim);font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
+.reminder{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:12px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.3);font-size:15px;line-height:1.45;color:#fde68a}
+
+/* =================== SLIDE 6 =================== */
+.s6grid{display:grid;grid-template-columns:1fr 1fr 340px;grid-template-rows:1fr 1fr;gap:18px;flex:1;min-height:0}
+.pcard{display:flex;flex-direction:column;gap:12px;padding:20px 22px}
+.pcard .row h3{font-size:20px}
+.pcard .prompt{font-size:14px;line-height:1.55;flex:1;padding:12px 14px}
+.side{grid-row:1/3;grid-column:3;display:flex;flex-direction:column;gap:14px}
+.side h3{font-size:21px}
+.side .list li{font-size:16px}
+
+/* =================== SLIDE 7 =================== */
+.s7grid{display:grid;grid-template-columns:300px 470px 1fr;gap:22px;flex:1;min-height:0}
+.scen{display:flex;flex-direction:column;gap:10px}
+.sbtn{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel);transition:all .25s}
+.sbtn .e{font-size:22px}
+.sbtn b{display:block;font-size:16px;font-weight:600}
+.sbtn small{font-size:13px;color:var(--muted)}
+.sbtn:hover{border-color:var(--line2);transform:translateX(3px)}
+.sbtn.on{border-color:var(--cyan);background:rgba(103,232,249,.09);box-shadow:inset 3px 0 0 var(--cyan)}
+.bubble{position:relative;padding:20px 22px;border-radius:18px 18px 18px 4px;background:#13213d;border:1px solid var(--line2);font-size:17px;line-height:1.55}
+.who{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-bottom:10px}
+.who .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:linear-gradient(135deg,#334155,#1e293b)}
+.stars{color:var(--amber);letter-spacing:2px}
+.goals{display:flex;flex-wrap:wrap;gap:8px}
+.goals .pill{color:#a5f3fc}
+
+/* =================== SLIDE 8 =================== */
+.s8grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;flex:1;min-height:0}
+.acard{display:flex;flex-direction:column;gap:12px;padding:20px}
+.acard h3{font-size:20px;line-height:1.2}
+.io{font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.io b{color:var(--text);font-weight:600}
+.acard .prompt{font-size:13.5px;line-height:1.55;flex:1;padding:12px 14px}
+.flow{display:flex;align-items:center;gap:0;flex:none}
+.flow .st{flex:1;display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel);font-size:16px;font-weight:500}
+.flow .st.h{border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.08);color:#fde68a}
+.flow .ar{width:40px;text-align:center;color:var(--cyan);font-size:20px}
+
+/* =================== SLIDE 9/10 =================== */
+.feats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.feat{text-align:left;padding:20px;border-radius:16px;border:1px solid var(--line);background:var(--panel);transition:all .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:10px}
+.feat .fi{font-size:26px}
+.feat b{font:600 18px var(--head);line-height:1.25}
+.feat small{font-size:14px;color:var(--muted);line-height:1.4}
+.feat:hover{transform:translateY(-3px);border-color:var(--line2)}
+.feat.on{border-color:var(--fc);background:color-mix(in srgb,var(--fc) 12%,transparent);box-shadow:0 14px 40px -12px color-mix(in srgb,var(--fc) 60%,transparent);transform:translateY(-4px)}
+.s9{--fc:var(--gpt)} .s10{--fc:var(--claude)}
+.detail{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:20px;flex:1;min-height:0}
+.detail .card{padding:22px 24px}
+.detail .k{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--fc);margin-bottom:10px}
+.detail p{font-size:17px;line-height:1.55}
+.detail .list li{font-size:16.5px}
+.detail .list li::before{background:var(--fc)}
+.detail .prompt{font-size:14.5px}
+.foot{font-size:13px;color:var(--dim);flex:none}
+.s10grid{display:grid;grid-template-columns:380px 1fr;gap:24px;flex:1;min-height:0}
+.s10grid .feats{grid-template-columns:1fr;gap:12px;align-content:start}
+.s10grid .feat{flex-direction:row;align-items:center;gap:16px;padding:16px 18px}
+.s10grid .feat:hover,.s10grid .feat.on{transform:translateX(4px)}
+.s10grid .detail{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr}
+.s10grid .detail .wide{grid-column:1/3}
+
+/* =================== SLIDE 11 =================== */
+.s11grid{display:grid;grid-template-columns:1fr 1fr 400px;gap:22px;flex:1;min-height:0}
+.col h3{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:21px}
+.col.safe h3{color:#6ee7b7} .col.never h3{color:#fda4af}
+.flips{display:flex;flex-direction:column;gap:12px}
+.flip{perspective:1000px;height:104px;text-align:left;width:100%}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line)}
+.flip .b{transform:rotateY(180deg)}
+.safe .f{background:rgba(16,185,129,.07);border-color:rgba(16,185,129,.3)}
+.safe .b{background:rgba(16,185,129,.16);border-color:var(--em)}
+.never .f{background:rgba(251,113,133,.07);border-color:rgba(251,113,133,.3)}
+.never .b{background:rgba(251,113,133,.15);border-color:var(--rose)}
+.flip .ic{font-size:24px;flex:none}
+.flip b{display:block;font-size:17px;font-weight:600}
+.flip small{display:block;font-size:14px;color:var(--muted);line-height:1.4;margin-top:2px}
+.flip .b small{color:var(--text)}
+.flip .hint{margin-left:auto;font-size:12px;color:var(--dim);flex:none}
+.checklist{display:flex;flex-direction:column;gap:10px}
+.chk{display:flex;gap:14px;align-items:center;text-align:left;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:16px;line-height:1.35;transition:all .2s;width:100%}
+.chk .box{width:24px;height:24px;flex:none;border-radius:7px;border:2px solid var(--line2);display:grid;place-items:center;font-size:14px;color:transparent;transition:all .2s}
+.chk.on{border-color:rgba(16,185,129,.5);background:rgba(16,185,129,.09)}
+.chk.on .box{background:var(--em);border-color:var(--em);color:#03121a}
+.status{padding:14px 18px;border-radius:12px;font-weight:600;font-size:16px;text-align:center;border:1px solid rgba(251,113,133,.4);background:rgba(251,113,133,.08);color:#fda4af;transition:all .3s}
+.status.ok{border-color:var(--em);background:rgba(16,185,129,.15);color:#6ee7b7}
+
+/* =================== SLIDE 12 =================== */
+.s12grid{display:grid;grid-template-columns:1fr 440px 1fr;gap:24px;flex:1;min-height:0}
+.habit{display:flex;flex-direction:column;gap:10px}
+.hstep{display:flex;gap:14px;align-items:flex-start;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+.hstep .m{font:600 13px var(--mono);color:#03121a;background:var(--cyan);border-radius:7px;padding:4px 7px;flex:none;margin-top:1px}
+.hstep b{display:block;font-size:16px}
+.hstep small{font-size:14px;color:var(--muted);line-height:1.4}
+.timer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:26px}
+.ringwrap{position:relative;width:270px;height:270px}
+.ringwrap svg{transform:rotate(-90deg)}
+.ringwrap .track{stroke:rgba(148,163,184,.14)}
+.ringwrap .prog{stroke:url(#tg);stroke-linecap:round;transition:stroke-dashoffset .9s linear}
+.time{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.time .big{font:600 64px var(--mono);letter-spacing:-.02em}
+.time .lab{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.timer.running .ringwrap{filter:drop-shadow(0 0 18px rgba(16,185,129,.45))}
+.timer.done .big{color:var(--amber);animation:blink 1s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.tctrl{display:flex;gap:10px}
+.tctrl button{height:46px;padding:0 20px;border-radius:12px;font-weight:600;font-size:15px;border:1px solid var(--line2);background:var(--panel);transition:all .2s}
+.tctrl button:hover{border-color:var(--cyan)}
+.tctrl .go{background:linear-gradient(135deg,var(--em),var(--teal));color:#03121a;border-color:transparent;min-width:110px}
+.exercise{font-size:15px;line-height:1.5;color:var(--muted);text-align:center}
+.exercise b{color:var(--text)}
+.libprog{height:8px;border-radius:99px;background:rgba(148,163,184,.14);overflow:hidden}
+.libprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--em),var(--cyan));transition:width .4s}
+
+/* ===== narrow fallback ===== */
+body.narrow #stage{position:static;width:100%!important;height:100%!important;transform:none!important}
+body.narrow .slide{padding:28px 20px 40px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+body.narrow h2{font-size:30px}
+body.narrow .s1{padding-left:20px}
+body.narrow .s1 h1{font-size:40px}
+body.narrow .s1 .sub{font-size:18px}
+body.narrow .s1 .orbit{display:none}
+body.narrow .lede{font-size:17px}
+body.narrow .duo,body.narrow .checks,body.narrow .tools2,body.narrow .why,body.narrow .s4grid,body.narrow .tabpanel,body.narrow .s6grid,body.narrow .s7grid,body.narrow .s8grid,body.narrow .feats,body.narrow .detail,body.narrow .s10grid,body.narrow .s10grid .detail,body.narrow .s11grid,body.narrow .s12grid,body.narrow .verdict{grid-template-columns:1fr!important;grid-template-rows:none!important}
+body.narrow .side{grid-column:auto!important}body.narrow .side,body.narrow .s10grid .detail .wide{grid-row:auto;grid-column:auto}
+body.narrow .duo .plus{padding:12px 0}
+body.narrow .flow{flex-direction:column;align-items:stretch}
+body.narrow .flow .ar{transform:rotate(90deg);width:auto}
+body.narrow .body{flex:none}
+body.narrow .brand,body.narrow .tools .lbl,body.narrow .kbd{display:none}
+body.narrow .brand{min-width:0}
+body.narrow .tools{min-width:0}
+body.narrow #bar{padding:0 10px}
+body.narrow .navbtn{padding:0 14px}
+body.narrow .navbtn .lbl{display:none}
+body.narrow .tabs{flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1}}
+</style>
+</head>
+<body>
+<div class="backdrop"><div class="grid"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
+<div id="progress"></div>
+
+<div id="viewport"><div id="stage">
+
+<!-- ================= 1 TITLE ================= -->
+<section class="slide s1" data-title="AI Empowerment for Cleaning-Business VAs">
+  <div class="hero-grid"></div><div class="glow"></div>
+  <div class="orbit rv" style="--i:6">
+    <div class="ring"></div><div class="ring r2"></div>
+    <div class="core">C&amp;R</div>
+    <div class="sat g">● ChatGPT</div><div class="sat c">● Claude</div>
+    <div class="sat e">Efficiency</div><div class="sat f">Effectiveness</div>
+  </div>
+  <div class="content">
+    <div class="eyebrow rv"><b>C&amp;R</b> Create &amp; Reach VA Training</div>
+    <h1 class="rv">AI Empowerment for <em>Cleaning-Business VAs</em></h1>
+    <p class="sub rv">Efficiency &amp; Effectiveness with ChatGPT &amp; Claude — faster drafts, warmer US-English, and fewer missed details for the US residential &amp; commercial cleaning teams we support.</p>
+    <div class="chips rv">
+      <span class="pill" style="color:var(--gpt)"><span class="dot"></span>ChatGPT</span>
+      <span class="pill" style="color:var(--claude)"><span class="dot"></span>Claude</span>
+      <span class="pill" style="color:var(--cyan)"><span class="dot"></span>Live practice</span>
+      <span class="pill" style="color:#fda4af"><span class="dot"></span>Human review, always</span>
+    </div>
+    <button class="startbtn rv" data-go="next">Start Presentation <span>→</span></button>
+  </div>
+</section>
+
+<!-- ================= 2 ================= -->
+<section class="slide s2" data-title="Efficiency + Effectiveness in Daily VA Work">
+  <div class="head"><div class="eyebrow rv"><b>02</b> The mindset</div>
+    <h2 class="rv">Efficiency <em>+</em> Effectiveness in Daily VA Work</h2>
+    <p class="lede rv">AI isn't only about working faster. Used well, it raises the quality of everything you send a client's customers.</p></div>
+  <div class="body">
+    <div class="duo">
+      <div class="card rv" style="--c:var(--em)"><div class="tag" style="color:var(--em)">Efficiency · Speed</div><h3>Cut the busywork</h3>
+        <ul class="list"><li>Get a solid first draft of emails and SMS instead of a blank page</li><li>Reformat messy notes, job lists, and spreadsheets in one pass</li><li>Reuse saved prompts for the tasks you repeat every day</li></ul></div>
+      <div class="plus rv"><span>+</span></div>
+      <div class="card rv" style="--c:var(--cyan)"><div class="tag" style="color:var(--cyan)">Effectiveness · Quality</div><h3>Raise the standard</h3>
+        <ul class="list"><li>Natural, warm US-English that sounds like a real local office</li><li>Catch missing dates, times, prices, and unanswered questions</li><li>Stay consistent with each cleaning company's brand voice</li></ul></div>
+    </div>
+    <div class="checks">
+      <div class="card rv"><span class="q">?</span>"Did I answer every question the customer asked?"</div>
+      <div class="card rv"><span class="q">?</span>"Are the date, time, and service clearly stated?"</div>
+      <div class="card rv"><span class="q">?</span>"Does this sound friendly — not robotic or stiff?"</div>
+    </div>
+    <div class="banner rv"><span style="font-size:28px">✦</span><div><b>The real win:</b> customers get replies that are fast, sound right, <i>and</i> are right — and you stay the final reviewer on every message.</div></div>
+  </div>
+</section>
+
+<!-- ================= 3 ================= -->
+<section class="slide" data-title="ChatGPT vs. Claude for Cleaning-Business VAs">
+  <div class="head"><div class="eyebrow rv"><b>03</b> Pick the right tool</div>
+    <h2 class="rv">ChatGPT vs. Claude for Cleaning-Business VAs</h2></div>
+  <div class="body">
+    <div class="tools2">
+      <div class="card tool gpt rv" id="tGPT"><div class="top"><div class="badge">G</div><div><h3>ChatGPT</h3><div class="muted" style="font-size:15px">The versatile all-rounder</div></div><span class="pill rec">✓ Open this</span></div>
+        <ul class="list"><li>Spreadsheet &amp; CSV analysis, cleanup, and quick summaries</li><li>Image generation and Voice Mode for brainstorming on the go</li><li>Projects, Memory &amp; Custom Instructions for repeat workflows</li></ul></div>
+      <div class="card tool cl rv" id="tCL"><div class="top"><div class="badge">C</div><div><h3>Claude</h3><div class="muted" style="font-size:15px">The careful writer &amp; long-doc reader</div></div><span class="pill rec">✓ Open this</span></div>
+        <ul class="list"><li>Nuanced, natural tone for delicate customer messages</li><li>Reading long call notes, contracts, and SOP documents</li><li>Artifacts &amp; Styles for clean checklists and on-brand writing</li></ul></div>
+    </div>
+    <div class="card selector rv">
+      <div class="row between"><h3 style="font-size:19px">Interactive: pick a daily VA task →</h3><span class="muted" style="font-size:14px">Both tools can do most tasks — this is your best starting point.</span></div>
+      <div class="tasks" id="tasks">
+        <button class="task" data-t="0">🗂️ Clean up a messy schedule CSV</button>
+        <button class="task" data-t="1">💬 Draft a delicate complaint reply</button>
+        <button class="task" data-t="2">📋 Build an SOP from call notes</button>
+        <button class="task" data-t="3">🎙️ Quick image / voice brainstorm</button>
+        <button class="task" data-t="4">📄 Review a long service agreement</button>
+        <button class="task" data-t="5">🧮 Compare two pricing sheets</button>
+      </div>
+      <div class="why" id="why"><div><div class="k">Open</div><div class="open muted">Choose a task</div></div><div><div class="k">Why</div><p class="muted">Click any task above to see which tool to open first.</p></div><div><div class="k">Pro tip</div><p class="muted">—</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4 ================= -->
+<section class="slide" data-title="The 4-Part Prompt Formula">
+  <div class="head"><div class="eyebrow rv"><b>04</b> Prompting</div>
+    <h2 class="rv">The 4-Part Prompt Formula <em>(Cleaning-Business Edition)</em></h2></div>
+  <div class="s4grid">
+    <div class="formula">
+      <div class="fpart c-role rv"><span class="l">R</span><div><h4>Role</h4><p>Who the AI should act as — e.g., the friendly office assistant of a US cleaning company.</p></div></div>
+      <div class="fpart c-ctx rv"><span class="l">C</span><div><h4>Context</h4><p>The facts: customer, home or site, service type, what's already happened.</p></div></div>
+      <div class="fpart c-task rv"><span class="l">T</span><div><h4>Task</h4><p>Exactly what to produce and the points it must include.</p></div></div>
+      <div class="fpart c-fmt rv"><span class="l">F</span><div><h4>Format</h4><p>Length, tone, structure, channel (email, SMS), and the call to action.</p></div></div>
+    </div>
+    <div class="ba rv">
+      <div class="row between"><div class="toggle" id="baToggle"><span class="knob"></span><button class="on" data-v="before">✕ Before</button><button data-v="after">✓ After</button></div><span class="muted" style="font-size:15px">Residential quote follow-up</span></div>
+      <div class="prompt" id="baPrompt"></div>
+      <div class="verdict" id="baVerdict"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5 ================= -->
+<section class="slide" data-title="Leads, Quotes & Booking Follow-Ups">
+  <div class="head"><div class="eyebrow rv"><b>05</b> Sales support</div>
+    <h2 class="rv">Leads, Quotes &amp; Booking Follow-Ups</h2>
+    <p class="lede rv">Turn raw inquiry details into warm, natural US-English replies — then check every price and date before sending.</p></div>
+  <div class="body">
+    <div class="tabs rv" id="leadTabs"></div>
+    <div class="tabpanel rv" id="leadPanel"></div>
+  </div>
+</section>
+
+<!-- ================= 6 ================= -->
+<section class="slide" data-title="Scheduling, Dispatch & Cleaner Coordination">
+  <div class="head"><div class="eyebrow rv"><b>06</b> Operations</div>
+    <h2 class="rv">Scheduling, Dispatch &amp; Cleaner Coordination</h2></div>
+  <div class="s6grid">
+    <div class="card pcard rv"><div class="row between"><div class="row"><span class="icon">📅</span><h3>Organize the daily job list</h3></div><button class="copy">📋 Copy Prompt</button></div>
+      <pre class="prompt">Act as a dispatcher for a US residential cleaning company. Below is today's raw job list. Sort it by start time, group jobs by cleaner, and flag any overlaps, missing addresses, or missing service types. Output a clean table: Time | Cleaner | Job ID | Service | Notes.
+
+[PASTE JOB LIST — use job IDs, not full addresses]</pre></div>
+    <div class="card pcard rv"><div class="row between"><div class="row"><span class="icon">🔁</span><h3>Reschedule message</h3></div><button class="copy">📋 Copy Prompt</button></div>
+      <pre class="prompt">You're the scheduling coordinator for Maple Home Services. Write a short, apologetic SMS to [FIRST NAME] moving their [SERVICE] from [OLD DAY/TIME] to [NEW DAY/TIME] because [REASON]. Warm US-English, under 300 characters, ask them to reply YES to confirm or suggest another time.</pre></div>
+    <div class="card pcard rv"><div class="row between"><div class="row"><span class="icon">⏰</span><h3>Cleaner shift reminders</h3></div><button class="copy">📋 Copy Prompt</button></div>
+      <pre class="prompt">Write friendly next-day shift reminders for each cleaner below. Include start time, job ID, service type, and any special notes (pets, supplies, parking). One SMS per cleaner, upbeat and clear, under 250 characters each.
+
+[PASTE CLEANER + JOB LIST]</pre></div>
+    <div class="card pcard rv"><div class="row between"><div class="row"><span class="icon">🧽</span><h3>Recurring service update</h3></div><button class="copy">📋 Copy Prompt</button></div>
+      <pre class="prompt">Draft an email to recurring customers of BrightPath Cleaning about [CHANGE — e.g., holiday schedule]. Explain what's changing, which dates are affected, and what they need to do (if anything). Friendly, concise, US-English, with a clear subject line and bullet points.</pre></div>
+    <div class="card side rv" style="--c:var(--amber)"><span class="icon" style="background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.4)">🛡️</span><h3>Copy-paste error guard</h3>
+      <p class="muted" style="font-size:15px;line-height:1.5">AI reorganizes text — it can still misread a time or swap a name. Before anything goes out:</p>
+      <ul class="list"><li>Match every date &amp; time to the scheduling software</li><li>Confirm the right cleaner is on the right job</li><li>Use job IDs or placeholders — not gate codes or full addresses</li><li>Ask the AI: "List anything that looks missing or conflicting."</li></ul></div>
+  </div>
+</section>
+
+<!-- ================= 7 ================= -->
+<section class="slide" data-title="Customer Service, Complaints & Reviews">
+  <div class="head"><div class="eyebrow rv"><b>07</b> Customer care</div>
+    <h2 class="rv">Customer Service, Complaints &amp; Reviews</h2>
+    <p class="lede rv">Stay calm, professional, and human — AI helps you find the right words fast; you decide what's promised.</p></div>
+  <div class="s7grid">
+    <div class="scen rv" id="scenList"></div>
+    <div class="card rv" id="scenMsg" style="display:flex;flex-direction:column;gap:16px"></div>
+    <div class="card rv" id="scenPrompt" style="display:flex;flex-direction:column;gap:14px"></div>
+  </div>
+</section>
+
+<!-- ================= 8 ================= -->
+<section class="slide" data-title="Admin, Billing Follow-Ups & SOPs">
+  <div class="head"><div class="eyebrow rv"><b>08</b> Back office</div>
+    <h2 class="rv">Admin, Billing Follow-Ups &amp; SOPs</h2></div>
+  <div class="body">
+    <div class="s8grid">
+      <div class="card acard rv"><span class="icon">📞</span><h3>Client call → checklist</h3><div class="io">Call notes <span>→</span> <b>Action checklist</b></div>
+        <pre class="prompt">Turn these call notes from my cleaning-business client into a checklist of action items. Mark each with owner and due date if mentioned, and list any open questions I should confirm.
+
+[PASTE NOTES]</pre><button class="copy">📋 Copy Prompt</button></div>
+      <div class="card acard rv"><span class="icon">💵</span><h3>Overdue invoice reminder</h3><div class="io">Invoice facts <span>→</span> <b>Polite reminder</b></div>
+        <pre class="prompt">Write a polite, friendly reminder for invoice [#] of [AMOUNT] for [SERVICE] on [DATE], now [X] days past due. Assume it's an oversight, offer help, include how to pay via [PAYMENT LINK/METHOD]. Under 120 words.</pre><button class="copy">📋 Copy Prompt</button></div>
+      <div class="card acard rv"><span class="icon">📊</span><h3>Spreadsheet cleanup</h3><div class="io">Messy sheet <span>→</span> <b>Clean columns</b></div>
+        <pre class="prompt">Clean up this customer/service list: standardize names to Title Case, phone numbers to (555) 555-5555, dates to MM/DD/YYYY, remove duplicates, and list every row you changed or couldn't fix.
+
+[ATTACH FILE]</pre><button class="copy">📋 Copy Prompt</button></div>
+      <div class="card acard rv"><span class="icon">📘</span><h3>Repeatable cleaning SOP</h3><div class="io">Walkthrough <span>→</span> <b>Step-by-step SOP</b></div>
+        <pre class="prompt">Write an SOP for [TASK — e.g., move-out deep clean] for a US cleaning company. Include purpose, supplies, numbered steps by room, quality checks, and common mistakes. Plain language a new cleaner can follow.</pre><button class="copy">📋 Copy Prompt</button></div>
+    </div>
+    <div class="flow rv">
+      <div class="st">📥 Raw input</div><div class="ar">→</div>
+      <div class="st">✨ AI draft</div><div class="ar">→</div>
+      <div class="st h">👀 VA review: amounts, dates, names</div><div class="ar">→</div>
+      <div class="st">✅ Send / save to SOP library</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 9 ================= -->
+<section class="slide s9" data-title="ChatGPT Power Features Most VAs Miss">
+  <div class="head"><div class="eyebrow rv" style="color:var(--gpt)"><b style="background:var(--gpt)">09</b> ChatGPT deep-dive</div>
+    <h2 class="rv">ChatGPT Power Features <em>Most VAs Miss</em></h2></div>
+  <div class="body">
+    <div class="feats" id="gptFeats"></div>
+    <div class="detail" id="gptDetail"></div>
+    <div class="foot rv">Feature names and availability vary by plan and change often — check what your workspace includes.</div>
+  </div>
+</section>
+
+<!-- ================= 10 ================= -->
+<section class="slide s10" data-title="Claude Power Features Most VAs Miss">
+  <div class="head"><div class="eyebrow rv" style="color:var(--claude)"><b style="background:var(--claude)">10</b> Claude deep-dive</div>
+    <h2 class="rv">Claude Power Features <em style="background:linear-gradient(90deg,var(--claude),#fde68a);-webkit-background-clip:text;background-clip:text">Most VAs Miss</em></h2></div>
+  <div class="s10grid">
+    <div class="feats" id="clFeats"></div>
+    <div class="detail" id="clDetail"></div>
+  </div>
+  <div class="foot rv" style="margin-top:14px">Feature names and availability vary by plan and change often — check what your workspace includes.</div>
+</section>
+
+<!-- ================= 11 ================= -->
+<section class="slide" data-title="AI Safety & C&R Client Rules">
+  <div class="head"><div class="eyebrow rv" style="color:#fda4af"><b style="background:#fda4af">11</b> Non-negotiables</div>
+    <h2 class="rv">AI Safety &amp; C&amp;R Client Rules</h2>
+    <p class="lede rv">Click any card to flip it. When in doubt, swap the detail for a placeholder like <span class="mono" style="color:var(--amber)">[ADDRESS]</span>.</p></div>
+  <div class="s11grid">
+    <div class="col safe rv"><h3>✓ Safe to use (with care)</h3><div class="flips">
+      <button class="flip"><div class="in"><div class="f"><span class="ic">🧹</span><div><b>Generic job details</b><small>Service type, rooms, frequency, add-ons</small></div><span class="hint">flip ↻</span></div><div class="b"><span class="ic">💡</span><small>"3-bed, 2-bath, biweekly standard clean with inside-fridge add-on" — useful, no identity attached.</small></div></div></button>
+      <button class="flip"><div class="in"><div class="f"><span class="ic">🙂</span><div><b>First names or placeholders</b><small>"Sarah" or [CUSTOMER NAME]</small></div><span class="hint">flip ↻</span></div><div class="b"><span class="ic">💡</span><small>Add the full name back in the CRM or email tool — not in the chat.</small></div></div></button>
+      <button class="flip"><div class="in"><div class="f"><span class="ic">📝</span><div><b>Your own drafts</b><small>Messages you want polished or shortened</small></div><span class="hint">flip ↻</span></div><div class="b"><span class="ic">💡</span><small>Strip any private details first, then ask for a tone or clarity rewrite.</small></div></div></button>
+      <button class="flip"><div class="in"><div class="f"><span class="ic">📚</span><div><b>Client-approved public info</b><small>Service menu, FAQ, published policies</small></div><span class="hint">flip ↻</span></div><div class="b"><span class="ic">💡</span><small>Only what the client already shares publicly or has approved for AI use.</small></div></div></button>
+    </div></div>
+    <div class="col never rv"><h3>✕ Never paste</h3><div class="flips">
+      <button class="flip"><div class="in"><div class="f"><span class="ic">🔑</span><div><b>Passwords &amp; logins</b><small>CRM, email, booking software, portals</small></div><span class="hint">flip ↻</span></div><div class="b"><span class="ic">⛔</span><small>Never — not even "just to format it." Use the client's password manager.</small></div></div></button>
+      <button class="flip"><div class="in"><div class="f"><span class="ic">💳</span><div><b>Payment cards &amp; bank info</b><small>Card numbers, CVV, account numbers</small></div><span class="hint">flip ↻</span></div><div class="b"><span class="ic">⛔</span><small>Write "[PAYMENT LINK]" and add the real link in the invoicing tool.</small></div></div></button>
+      <button class="flip"><div class="in"><div class="f"><span class="ic">🚪</span><div><b>Gate, alarm &amp; lockbox codes</b><small>Any home or building access info</small></div><span class="hint">flip ↻</span></div><div class="b"><span class="ic">⛔</span><small>Access codes stay in the scheduling system's secure notes only.</small></div></div></button>
+      <button class="flip"><div class="in"><div class="f"><span class="ic">🏠</span><div><b>Private addresses &amp; PII</b><small>Full addresses, phones, emails, DOB</small></div><span class="hint">flip ↻</span></div><div class="b"><span class="ic">⛔</span><small>Use job IDs and placeholders like [ADDRESS] or [PHONE].</small></div></div></button>
+    </div></div>
+    <div class="card rv" style="display:flex;flex-direction:column;gap:12px"><h3 style="font-size:21px">Before you hit send</h3>
+      <div class="checklist" id="sendChecks">
+        <button class="chk"><span class="box">✓</span>Prices &amp; amounts match the quote or invoice</button>
+        <button class="chk"><span class="box">✓</span>Dates, days &amp; times verified in the schedule</button>
+        <button class="chk"><span class="box">✓</span>Names, services &amp; details are correct</button>
+        <button class="chk"><span class="box">✓</span>Tone fits the client's brand — no AI filler</button>
+        <button class="chk"><span class="box">✓</span>No promises (refunds, discounts) the client didn't approve</button>
+      </div>
+      <div class="status" id="sendStatus">Not ready — 0 / 5 checked</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 12 ================= -->
+<section class="slide" data-title="5-Minute Daily AI Habit & Live Practice">
+  <div class="head"><div class="eyebrow rv"><b>12</b> Make it stick</div>
+    <h2 class="rv">5-Minute Daily AI Habit <em>&amp; Live Practice</em></h2></div>
+  <div class="s12grid">
+    <div class="card habit rv"><h3 style="font-size:20px;margin-bottom:4px">Your daily 5-minute habit</h3>
+      <div class="hstep"><span class="m">1</span><div><b>Scan today's tasks</b><small>Spot the one repetitive task to hand to AI first.</small></div></div>
+      <div class="hstep"><span class="m">2</span><div><b>Grab a saved prompt</b><small>Start from your library, not a blank box.</small></div></div>
+      <div class="hstep"><span class="m">3</span><div><b>Draft with AI</b><small>Add fresh context — placeholders for private details.</small></div></div>
+      <div class="hstep"><span class="m">4</span><div><b>Review like an editor</b><small>Prices, dates, names, tone. You own the send.</small></div></div>
+      <div class="hstep"><span class="m">5</span><div><b>Save what worked</b><small>Improve the prompt and save it back to your library.</small></div></div>
+    </div>
+    <div class="card timer rv" id="timer">
+      <div class="tag" style="color:var(--cyan)">Live workshop timer</div>
+      <div class="ringwrap"><svg width="270" height="270" viewBox="0 0 270 270"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#67e8f9"/></linearGradient></defs><circle class="track" cx="135" cy="135" r="118" fill="none" stroke-width="12"/><circle class="prog" id="ring" cx="135" cy="135" r="118" fill="none" stroke-width="12"/></svg>
+        <div class="time"><div class="big" id="tDisplay">5:00</div><div class="lab" id="tLabel">Ready</div></div></div>
+      <div class="tctrl"><button class="go" id="tStart">▶ Start</button><button id="tPause">❚❚ Pause</button><button id="tReset">↺ Reset</button></div>
+      <p class="exercise"><b>Exercise:</b> Pick a real task type from your week, write a 4-part prompt with placeholders, run it in ChatGPT or Claude, and review the result.</p>
+    </div>
+    <div class="card rv" style="display:flex;flex-direction:column;gap:12px"><div class="row between"><h3 style="font-size:20px">Prompt library starter</h3><span class="mono muted" id="libCount" style="font-size:14px">0/6</span></div>
+      <div class="libprog"><i id="libBar"></i></div>
+      <div class="checklist" id="libChecks">
+        <button class="chk"><span class="box">✓</span>Create a doc or Project called "My VA Prompts"</button>
+        <button class="chk"><span class="box">✓</span>Save a quote follow-up prompt</button>
+        <button class="chk"><span class="box">✓</span>Save a reschedule SMS prompt</button>
+        <button class="chk"><span class="box">✓</span>Save a complaint-reply prompt</button>
+        <button class="chk"><span class="box">✓</span>Save a review-reply prompt</button>
+        <button class="chk"><span class="box">✓</span>Add each client's tone notes</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div></div>
+
+<!-- ===== bottom bar ===== -->
+<nav id="bar" aria-label="Presentation controls">
+  <div class="brand"><div class="logo">C&amp;R</div><div><strong>Create &amp; Reach</strong> · AI Empowerment</div></div>
+  <div class="nav">
+    <button class="navbtn" id="prev" aria-label="Previous slide">← <span class="lbl">Previous</span></button>
+    <div id="counter"><b>01</b> / 12</div>
+    <button class="navbtn primary" id="next" aria-label="Next slide"><span class="lbl">Next</span> →</button>
+  </div>
+  <div class="tools">
+    <button class="iconbtn" id="ovBtn" aria-label="Slide overview">☰ <span class="lbl">Slides</span> <span class="kbd">Esc</span></button>
+    <button class="iconbtn" id="fsBtn" aria-label="Fullscreen">⛶ <span class="kbd">F</span></button>
+  </div>
+</nav>
+
+<div id="overview" aria-hidden="true"><div class="drawer" role="dialog" aria-label="Slide index">
+  <div class="row"><div><div class="eyebrow">Slide index</div><h3 style="margin-top:8px">Jump to any slide</h3></div><button class="iconbtn closebtn" id="ovClose">✕ <span class="kbd">Esc</span></button></div>
+  <div class="ovlist" id="ovList"></div>
+  <p class="muted" style="font-size:13px;line-height:1.6">Keys: ← → or Space to navigate · Esc for this index · F for fullscreen · Swipe on touch screens</p>
+</div></div>
+<div id="toast">Copied!</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function phs(s){return esc(s).replace(/\[[^\]]+\]/g,function(m){return '<span class="ph">'+m+'</span>'})}
+
+/* ---------- data-driven slide content ---------- */
+// Slide 3 tasks
+var TASKS=[
+ {tool:"gpt",open:"ChatGPT",why:"Upload the CSV and ask it to sort, dedupe, and flag conflicts — it can analyze files directly and return a clean table or file.",tip:"Ask for a list of every row it changed so you can spot-check against the schedule."},
+ {tool:"cl",open:"Claude",why:"Claude is strong at calm, empathetic, natural wording — ideal when tone matters more than speed.",tip:"Give it the customer's exact words and what the client approved (re-clean, credit) — nothing more."},
+ {tool:"cl",open:"Claude",why:"Handles long, rambling notes well and can output a tidy SOP as an Artifact you can copy or refine.",tip:"Ask it to list any steps that seem missing or unclear before finalizing."},
+ {tool:"gpt",open:"ChatGPT",why:"Image generation and Voice Mode make it great for talking through flyer ideas or social post concepts hands-free.",tip:"Treat images as drafts — the client approves anything public-facing."},
+ {tool:"cl",open:"Claude",why:"Comfortable with long documents — ask for a plain-English summary of terms, dates, and responsibilities.",tip:"Never treat AI as legal advice; flag questions to the client."},
+ {tool:"gpt",open:"ChatGPT",why:"File & spreadsheet analysis lets it compare two sheets side by side and highlight the differences.",tip:"Verify every price it reports against the original sheet before sharing."}
+];
+$$("#tasks .task").forEach(function(b){b.addEventListener("click",function(){
+  var t=TASKS[+b.dataset.t];
+  $$("#tasks .task").forEach(function(x){x.classList.toggle("on",x===b)});
+  $("#tGPT").classList.toggle("pick",t.tool==="gpt");$("#tGPT").classList.toggle("dim",t.tool!=="gpt");
+  $("#tCL").classList.toggle("pick",t.tool==="cl");$("#tCL").classList.toggle("dim",t.tool!=="cl");
+  var col=t.tool==="gpt"?"var(--gpt)":"var(--claude)";
+  $("#why").innerHTML='<div class="fade"><div class="k">Open</div><div class="open" style="color:'+col+'">'+t.open+' →</div></div><div class="fade"><div class="k">Why</div><p>'+esc(t.why)+'</p></div><div class="fade"><div class="k">Pro tip</div><p>'+esc(t.tip)+'</p></div>';
+})});
+
+// Slide 4 before/after
+var BA={
+ before:{html:'Write a follow-up email for a cleaning quote.',verdict:[["bad","Generic & stiff","No company, no customer, no personality."],["bad","Misses details","Nothing about the home, timing, or her concerns."],["bad","No next step","The customer isn't told what to do."]]},
+ after:{html:'<span class="seg r">You are the friendly, professional office assistant for BrightPath Cleaning, a residential cleaning company in Austin, Texas.</span> <span class="seg c">A homeowner, Sarah, asked for a deep-clean quote for her 3-bed, 2-bath home. We sent a quote of [PRICE] three days ago with no reply yet. She has a dog and wants the clean done before family visits next weekend.</span> <span class="seg t">Write a warm follow-up email that reminds her of the quote, mentions we\'re pet-friendly, offers two open time slots ([SLOT 1], [SLOT 2]), and invites questions — no pressure.</span> <span class="seg f">Natural US-English, under 120 words, subject line + body, end with one clear call to action to reply or book.</span>',verdict:[["good","Sounds human","Role + tone guidance = warm, local-office voice."],["good","Covers every detail","Pet, deadline, and slots are all addressed."],["good","Safe & checkable","Placeholders force you to verify price and times."]]}
+};
+function setBA(v){
+  var tg=$("#baToggle"),btns=$$("button",tg);
+  btns.forEach(function(b){b.classList.toggle("on",b.dataset.v===v)});
+  tg.classList.toggle("after",v==="after");
+  var on=btns.filter(function(b){return b.dataset.v===v})[0];
+  var k=$(".knob",tg);k.style.left=on.offsetLeft+"px";k.style.width=on.offsetWidth+"px";
+  var p=$("#baPrompt");p.innerHTML='<div class="fade">'+BA[v].html.replace(/\[[^\]]+\]/g,function(m){return '<span class="ph">'+m+'</span>'})+'</div>';
+  p.style.borderColor=v==="after"?"rgba(16,185,129,.45)":"rgba(251,113,133,.4)";
+  $("#baVerdict").innerHTML=BA[v].verdict.map(function(x,i){return '<div class="card fade '+x[0]+'" style="animation-delay:'+(i*80)+'ms"><b>'+(x[0]==="good"?"✓ ":"✕ ")+x[1]+'</b>'+x[2]+'</div>'}).join("");
+}
+$$("#baToggle button").forEach(function(b){b.addEventListener("click",function(){setBA(b.dataset.v)})});
+
+// Slide 5 tabs
+var LEADS=[
+ {t:"Quote email",kv:[["Lead","Jordan (first name only)"],["Service","Biweekly standard clean"],["Home","2-bed, 2-bath condo"],["Source","Website form"],["Note","Works from home; prefers mornings"]],p:"You are the friendly office assistant for BrightPath Cleaning, a US residential cleaning company. Write a quote email to [FIRST NAME], who requested a biweekly standard clean for a 2-bed, 2-bath condo. Price: [PRICE] per visit. They work from home and prefer mornings. Thank them, confirm what's included, offer two morning slots ([SLOT 1], [SLOT 2]), and invite questions. Warm US-English, under 150 words, subject line + body.",tip:"Verify the price, inclusions, and slots in the client's pricing sheet and calendar before sending."},
+ {t:"SMS follow-up",kv:[["Lead","Priya (first name only)"],["Service","One-time deep clean"],["Status","Quote sent, no reply"],["Channel","SMS"],["Goal","Gentle nudge"]],p:"Write a short, friendly SMS follow-up from Maple Home Services to [FIRST NAME] about the deep-clean quote we sent on [DAY]. Casual but professional US-English, under 220 characters, no pressure, and end with an easy reply option like \"Reply 1 to book or 2 for questions.\"",tip:"Check the client's texting rules and opt-out wording before any SMS goes out."},
+ {t:"Objection: \u201cToo expensive\u201d",kv:[["Lead","Marcus (first name only)"],["Service","Weekly office cleaning"],["Objection","\u201cAnother company quoted less.\u201d"],["Approved","[APPROVED OPTIONS]"],["Goal","Keep the door open"]],p:"Act as a calm, confident sales assistant for a US commercial cleaning company. A prospect said our weekly office-cleaning quote is higher than another company's. Write a polite reply that acknowledges their concern, explains our value (trained, insured staff; consistent team; quality checks), and offers only these approved options: [APPROVED OPTIONS]. No discounts unless listed. Under 130 words, friendly US-English.",tip:"Never invent a discount or guarantee — only offer what the client has approved."},
+ {t:"Objection: \u201cNeed to think\u201d",kv:[["Lead","Dana (first name only)"],["Service","Move-out clean"],["Objection","\u201cLet me think about it.\u201d"],["Timing","Move-out date: [DATE]"],["Goal","Helpful, not pushy"]],p:"Write a helpful, low-pressure reply from BrightPath Cleaning to [FIRST NAME], who said they need to think about our move-out cleaning quote. Mention their move-out date [DATE], note that weekend slots tend to fill up, answer common questions (supplies included, how long it takes), and offer to hold a tentative slot. US-English, under 120 words.",tip:"Only say slots \u201cfill up\u201d if it's true for this client — accuracy builds trust."}
+];
+var leadIdx=0;
+function renderLeads(){
+  $("#leadTabs").innerHTML=LEADS.map(function(l,i){return '<button class="tab'+(i===leadIdx?" on":"")+'" data-i="'+i+'"><span class="num">0'+(i+1)+'</span>'+esc(l.t)+'</button>'}).join("");
+  var l=LEADS[leadIdx];
+  $("#leadPanel").innerHTML='<div class="card sample fade"><div class="tag" style="color:var(--cyan)">Inquiry details (sample)</div><div class="kv">'+l.kv.map(function(k){return '<span>'+esc(k[0])+'</span><span>'+phs(k[1])+'</span>'}).join("")+'</div><div class="reminder">⚠️ <span>'+esc(l.tip)+'</span></div></div>'+
+   '<div class="card fade" style="display:flex;flex-direction:column;gap:14px"><div class="row between"><div class="tag" style="color:var(--em)">VA prompt · '+esc(l.t)+'</div><button class="copy">📋 Copy Prompt</button></div><pre class="prompt" style="font-size:16px;line-height:1.65">'+phs(l.p)+'</pre><div class="muted" style="font-size:15px">Amber <span class="mono" style="color:var(--amber)">[PLACEHOLDERS]</span> = details you fill in and double-check.</div></div>';
+  $$("#leadTabs .tab").forEach(function(b){b.addEventListener("click",function(){leadIdx=+b.dataset.i;renderLeads()})});
+}
+renderLeads();
+
+// Slide 7 scenarios
+var SCEN=[
+ {e:"🔁",t:"Reschedule request",s:"Customer needs a new day",who:"Customer · SMS",av:"KL",msg:"Hi, something came up at work — can we move Thursday's cleaning? Friday or Monday would work better for me.",goals:["Quick","Accommodating","Clear options"],p:"You're the scheduling assistant for Maple Home Services. A customer asked to move Thursday's cleaning to Friday or Monday. Available: [AVAILABLE SLOTS]. Write a friendly SMS confirming we can help, offering the available options, and asking them to reply with their pick. Under 250 characters, warm US-English."},
+ {e:"🧽",t:"Missed-spot complaint",s:"Unhappy with a clean",who:"Customer · Email",av:"RT",msg:"I paid for a deep clean and the baseboards and inside of the microwave were not done. Pretty disappointed, honestly.",goals:["Calm","Accountable","No excuses","Clear fix"],p:"Act as a calm, caring customer service rep for BrightPath Cleaning. A customer says the baseboards and inside of the microwave were missed during a deep clean. Write a reply that thanks them for telling us, apologizes sincerely without blaming the cleaner, and offers [APPROVED FIX — e.g., free re-clean of missed areas]. Professional, warm US-English, under 140 words. Do not promise refunds."},
+ {e:"⭐",t:"5-star Google review",s:"Thank a happy customer",who:"Google review",av:"AM",stars:5,msg:"Amazing job! The team was on time, super friendly, and our kitchen has never looked this good. Ask for Lina — she's the best!",goals:["Grateful","Specific","Short"],p:"Write a short, genuine reply from the owner of BrightPath Cleaning to this 5-star Google review. Thank them by first name, mention one specific detail they praised (the kitchen, punctuality, Lina), and invite them back. 2–3 sentences, warm US-English, no generic filler.\n\n[PASTE REVIEW]"},
+ {e:"⚠️",t:"2-star Google review",s:"Public, careful reply",who:"Google review",av:"JS",stars:2,msg:"Cleaner showed up an hour late and rushed through the bathrooms. Not what I expected for the price.",goals:["Public-safe","Empathetic","Take it offline"],p:"Write a professional public reply from Maple Home Services to this 2-star Google review. Acknowledge the late arrival and rushed bathrooms, apologize without making excuses or sharing private details, and invite them to contact us at [OFFICE PHONE/EMAIL] so we can make it right. Under 90 words, calm US-English.\n\n[PASTE REVIEW]"}
+];
+var scenIdx=1;
+function renderScen(){
+  $("#scenList").innerHTML=SCEN.map(function(s,i){return '<button class="sbtn'+(i===scenIdx?" on":"")+'" data-i="'+i+'"><span class="e">'+s.e+'</span><span><b>'+esc(s.t)+'</b><small>'+esc(s.s)+'</small></span></button>'}).join("");
+  var s=SCEN[scenIdx];
+  $("#scenMsg").innerHTML='<div class="tag fade" style="color:var(--cyan)">Incoming message (sample)</div><div class="bubble fade"><div class="who"><span class="av">'+s.av+'</span>'+esc(s.who)+(s.stars?' · <span class="stars">'+"★★★★★".slice(0,s.stars)+'<span style="color:var(--dim)">'+"★★★★★".slice(0,5-s.stars)+'</span></span>':"")+'</div>'+esc(s.msg)+'</div><div class="fade"><div class="tag" style="color:var(--dim);margin-bottom:10px">Tone goals</div><div class="goals">'+s.goals.map(function(g){return '<span class="pill">'+esc(g)+'</span>'}).join("")+'</div></div><div class="reminder fade" style="margin-top:auto">👀 <span>Check the reply against what actually happened and what the client approved.</span></div>';
+  $("#scenPrompt").innerHTML='<div class="row between fade"><div class="tag" style="color:var(--em)">VA prompt</div><button class="copy">📋 Copy Prompt</button></div><pre class="prompt fade" style="flex:1;font-size:15.5px;line-height:1.65">'+phs(s.p)+'</pre>';
+  $$("#scenList .sbtn").forEach(function(b){b.addEventListener("click",function(){scenIdx=+b.dataset.i;renderScen()})});
+}
+renderScen();
+
+// Slide 9 & 10 feature cards
+var GPT=[
+ {i:"🗂️",t:"Projects",s:"One per workflow",what:"A workspace that keeps chats, files, and instructions together for one ongoing job.",use:["\u201cBrightPath — Quotes\u201d project holding the approved pricing sheet","\u201cReviews\u201d project with tone rules for review replies","Keeps each workflow's context in one place"],p:"In this project, always use the attached pricing and FAQ. Draft replies in warm US-English and mark any price as [VERIFY]."},
+ {i:"🧠",t:"Custom Instructions & Memory",s:"Set it once",what:"Tell ChatGPT how you work so you don't repeat yourself in every chat; Memory can recall preferences over time.",use:["Default to US-English spelling and a friendly tone","Always use placeholders for private details","Review what's remembered and delete anything sensitive"],p:"I'm a VA for US cleaning companies. Write in natural US-English, keep messages concise, and never include real addresses or codes — use placeholders."},
+ {i:"🖊️",t:"Canvas",s:"Side-by-side editing",what:"Opens a draft in an editor beside the chat so you can refine specific parts instead of regenerating everything.",use:["Polish a long recurring-service announcement","Highlight one paragraph and ask \u201cmake this warmer\u201d","Adjust length or reading level quickly"],p:"Open this newsletter draft in canvas. Tighten it to under 200 words and make the holiday schedule section easier to scan."},
+ {i:"📊",t:"File & Spreadsheet Analysis",s:"Upload, analyze, export",what:"Upload CSVs or spreadsheets and have ChatGPT clean, compare, summarize, or chart the data.",use:["Find duplicate customers in a service list","Spot scheduling overlaps in a job export","Summarize which services were booked this month"],p:"Analyze this job export. Flag duplicate rows, overlapping time slots per cleaner, and missing service types. Return a cleaned file and a change log."},
+ {i:"🎙️",t:"Voice Mode",s:"Talk it through",what:"Have a spoken conversation — handy for brainstorming or practicing a tricky call.",use:["Role-play an upset customer call before the real one","Brainstorm social post ideas hands-free","Rehearse a polite overdue-payment call"],p:"Role-play as a frustrated customer whose cleaner arrived late. I'll practice staying calm. After 3 exchanges, give me feedback on my tone."}
+];
+var CL=[
+ {i:"📁",t:"Projects",s:"Loaded with company knowledge",what:"A Claude Project holds shared knowledge — pricing, FAQs, SOPs — that every chat inside it can use.",use:["Upload a cleaning company's service menu, FAQ, and policies","Answer \u201cDo you clean inside ovens?\u201d using their real policy","Keep one Project per client to avoid mixing details"],p:"Using only this project's pricing and FAQ files, draft a reply to the customer question below. If the answer isn't in the files, say so and flag it for the client."},
+ {i:"🧩",t:"Artifacts",s:"Instant checklists & templates",what:"Claude can produce a standalone, editable output — a checklist, script, or template — in a panel next to the chat.",use:["Move-out cleaning checklist by room","Phone script for booking calls","Reusable email template with placeholders"],p:"Create an artifact: a printable move-out cleaning checklist grouped by room, with checkboxes and a final quality-check section."},
+ {i:"📚",t:"Long-Document Review",s:"Read the whole thing",what:"Claude handles long inputs well — full call transcripts, service agreements, or multi-page SOPs.",use:["Summarize a long client onboarding call into decisions + to-dos","Find conflicting rules across two SOP versions","Pull key dates and responsibilities from an agreement"],p:"Read this full call transcript. Give me: 1) decisions made, 2) action items with owners, 3) open questions to confirm with the client."},
+ {i:"🎨",t:"Styles",s:"Match each brand voice",what:"Styles let you set how Claude writes — use a preset or create a custom style from sample writing.",use:["A \u201cBrightPath — warm & bubbly\u201d style","A \u201cMaple Commercial — crisp & formal\u201d style","Switch styles per client instead of re-explaining tone"],p:"Create a writing style from these three approved sample emails: friendly, upbeat, short sentences, no jargon, signs off with \u201cThe BrightPath Team.\u201d"}
+];
+function feats(list,featsSel,detSel,wide){
+  var idx=0;
+  function draw(){
+    $(featsSel).innerHTML=list.map(function(f,i){return '<button class="feat rv'+(i===idx?" on":"")+'" data-i="'+i+'" style="--i:'+(i+3)+'"><span class="fi">'+f.i+'</span><span><b>'+esc(f.t)+'</b><br><small>'+esc(f.s)+'</small></span></button>'}).join("");
+    var f=list[idx];
+    $(detSel).innerHTML='<div class="card fade'+(wide?' wide':'')+'"><div class="k">What it is · '+esc(f.t)+'</div><p>'+esc(f.what)+'</p></div><div class="card fade"><div class="k">Cleaning-business VA use cases</div><ul class="list">'+f.use.map(function(u){return '<li>'+esc(u)+'</li>'}).join("")+'</ul></div><div class="card fade" style="display:flex;flex-direction:column;gap:12px"><div class="row between"><div class="k" style="margin:0">Try this</div><button class="copy">📋 Copy Prompt</button></div><pre class="prompt">'+phs(f.p)+'</pre></div>';
+    $$(featsSel+" .feat").forEach(function(b){b.addEventListener("click",function(){idx=+b.dataset.i;draw();$$(featsSel+" .rv").forEach(function(x){x.classList.remove("rv")})})});
+  }
+  draw();
+}
+feats(GPT,"#gptFeats","#gptDetail",false);
+feats(CL,"#clFeats","#clDetail",true);
+
+// Slide 11 flips & checklist
+$$(".flip").forEach(function(b){b.addEventListener("click",function(){b.classList.toggle("on")})});
+function checklist(sel,cb){$$(sel+" .chk").forEach(function(b){b.addEventListener("click",function(){b.classList.toggle("on");cb()})})}
+checklist("#sendChecks",function(){var n=$$("#sendChecks .chk.on").length,t=$$("#sendChecks .chk").length,s=$("#sendStatus");s.classList.toggle("ok",n===t);s.textContent=n===t?"✓ Ready to send — you've reviewed everything":"Not ready — "+n+" / "+t+" checked"});
+// Slide 12 library checklist with persistence
+var LKEY="cnr-ai-deck-lib";
+function libUpdate(){var all=$$("#libChecks .chk"),n=all.filter(function(b){return b.classList.contains("on")}).length;$("#libCount").textContent=n+"/"+all.length;$("#libBar").style.width=(n/all.length*100)+"%";try{localStorage.setItem(LKEY,JSON.stringify(all.map(function(b){return b.classList.contains("on")})))}catch(e){}}
+try{var saved=JSON.parse(localStorage.getItem(LKEY)||"[]");$$("#libChecks .chk").forEach(function(b,i){if(saved[i])b.classList.add("on")})}catch(e){}
+checklist("#libChecks",libUpdate);libUpdate();
+
+// Timer
+var TOTAL=300,left=TOTAL,iv=null,endAt=0,C=2*Math.PI*118,ring=$("#ring");
+ring.style.strokeDasharray=C;ring.style.strokeDashoffset=0;
+function fmt(s){return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
+function paint(){$("#tDisplay").textContent=fmt(left);ring.style.strokeDashoffset=C*(1-left/TOTAL)}
+function setState(st,label){var t=$("#timer");t.classList.toggle("running",st==="run");t.classList.toggle("done",st==="done");$("#tLabel").textContent=label}
+function tick(){left=Math.max(0,Math.round((endAt-Date.now())/1000));paint();if(left<=0){clearInterval(iv);iv=null;setState("done","Time's up!");$("#tStart").textContent="▶ Start"}}
+$("#tStart").addEventListener("click",function(){if(iv)return;if(left<=0)left=TOTAL;endAt=Date.now()+left*1000;iv=setInterval(tick,250);setState("run","Practice in progress");$("#tStart").textContent="▶ Running"});
+$("#tPause").addEventListener("click",function(){if(!iv)return;clearInterval(iv);iv=null;setState("pause","Paused");$("#tStart").textContent="▶ Resume"});
+$("#tReset").addEventListener("click",function(){clearInterval(iv);iv=null;left=TOTAL;paint();setState("idle","Ready");$("#tStart").textContent="▶ Start"});
+paint();
+
+/* ---------- copy buttons (delegated) ---------- */
+function fallbackCopy(txt){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta)}
+document.addEventListener("click",function(e){
+  var b=e.target.closest(".copy");if(!b)return;
+  var card=b.closest(".card"),pre=card&&$(".prompt",card);if(!pre)return;
+  var txt=pre.innerText.trim();
+  var done=function(){var o=b.dataset.label||b.innerHTML;b.dataset.label=o;b.classList.add("done");b.innerHTML="✓ Copied!";var t=$("#toast");t.classList.add("show");clearTimeout(b._t);clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove("show")},1400);b._t=setTimeout(function(){b.classList.remove("done");b.innerHTML=o},1600)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done,function(){fallbackCopy(txt);done()})}else{fallbackCopy(txt);done()}
+});
+
+/* ---------- deck engine ---------- */
+var slides=$$(".slide"),N=slides.length,cur=0,stage=$("#stage"),vp=$("#viewport");
+var W=1600,H=840;
+function fit(){
+  var w=vp.clientWidth,h=vp.clientHeight,narrow=w<820||(w<h&&w<1000);
+  document.body.classList.toggle("narrow",narrow);
+  if(narrow){stage.style.transform="";stage.style.left="0";stage.style.top="0";return}
+  var s=Math.min(w/W,h/H);stage.style.transform="scale("+s+")";
+  stage.style.left=((w-W*s)/2)+"px";stage.style.top=((h-H*s)/2)+"px";
+}
+window.addEventListener("resize",function(){fit();var on=$("#baToggle button.on");if(on)setBA(on.dataset.v)});
+slides.forEach(function(s){$$(".rv",s).forEach(function(el,i){if(!el.style.getPropertyValue("--i"))el.style.setProperty("--i",i)})});
+$("#ovList").innerHTML=slides.map(function(s,i){return '<button class="ovitem" data-i="'+i+'" style="--i:'+i+'"><span class="n">'+("0"+(i+1)).slice(-2)+'</span><span class="t">'+esc(s.dataset.title)+'</span></button>'}).join("");
+$$(".ovitem").forEach(function(b){b.addEventListener("click",function(){go(+b.dataset.i);overview(false)})});
+function go(n){
+  n=Math.max(0,Math.min(N-1,n));
+  slides.forEach(function(s,i){
+    var was=s.classList.contains("active");
+    s.classList.toggle("past",i<n);
+    if(i===n){if(!was){s.classList.remove("active");void s.offsetWidth;s.classList.add("active");s.scrollTop=0}}
+    else s.classList.remove("active");
+  });
+  cur=n;
+  $("#counter").innerHTML="<b>"+("0"+(n+1)).slice(-2)+"</b> / "+N;
+  $("#progress").style.width=((n+1)/N*100)+"%";
+  $("#prev").disabled=n===0;$("#next").disabled=n===N-1;
+  $$(".ovitem").forEach(function(b,i){b.classList.toggle("cur",i===n)});
+  if(history.replaceState)history.replaceState(null,"","#"+(n+1));
+  if(n===3)setTimeout(function(){var on=$("#baToggle button.on");setBA(on?on.dataset.v:"before")},30);
+}
+function overview(open){var o=$("#overview");if(open===undefined)open=!o.classList.contains("open");o.classList.toggle("open",open);o.setAttribute("aria-hidden",!open)}
+function fullscreen(){var d=document;if(!d.fullscreenElement){(d.documentElement.requestFullscreen||function(){}).call(d.documentElement)}else{d.exitFullscreen&&d.exitFullscreen()}}
+$("#prev").addEventListener("click",function(){go(cur-1)});
+$("#next").addEventListener("click",function(){go(cur+1)});
+$$('[data-go="next"]').forEach(function(b){b.addEventListener("click",function(){go(cur+1)})});
+$("#ovBtn").addEventListener("click",function(){overview(true)});
+$("#ovClose").addEventListener("click",function(){overview(false)});
+$("#overview").addEventListener("click",function(e){if(e.target.id==="overview")overview(false)});
+$("#fsBtn").addEventListener("click",fullscreen);
+document.addEventListener("keydown",function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  var k=e.key,ovOpen=$("#overview").classList.contains("open");
+  if(k==="Escape"){e.preventDefault();overview();return}
+  if(ovOpen)return;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Spacebar"){e.preventDefault();go(cur+1)}
+  else if(k==="ArrowLeft"||k==="PageUp"){e.preventDefault();go(cur-1)}
+  else if(k==="Home"){go(0)}else if(k==="End"){go(N-1)}
+  else if(k==="f"||k==="F"){e.preventDefault();fullscreen()}
+});
+// prevent buttons keeping focus (so Space advances instead of re-clicking)
+document.addEventListener("mouseup",function(e){var b=e.target.closest("button");if(b)setTimeout(function(){b.blur()},0)});
+// touch swipe
+var tx=0,ty=0,tt=0;
+vp.addEventListener("touchstart",function(e){var t=e.changedTouches[0];tx=t.clientX;ty=t.clientY;tt=Date.now()},{passive:true});
+vp.addEventListener("touchend",function(e){var t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.4&&Date.now()-tt<800){go(cur+(dx<0?1:-1))}},{passive:true});
+
+fit();
+var start=parseInt((location.hash||"").slice(1),10);
+go(isNaN(start)?0:start-1);
+setBA("before");
+})();
+</script>
+</body>
+</html>
