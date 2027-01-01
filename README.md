@@ -33,9 +33,10 @@ Then visit `http://localhost:8080`.
 | `js/track.js` | Track navigation and interactive widgets |
 | `live-host.html` | Trainer view: create a session, push questions, see live results |
 | `live-join.html` | Trainee view: join with a code and answer on phone or laptop |
-| `config.js` | Supabase URL and anon key placeholders |
+| `config.js` | Supabase URL and public anon key for Live Session |
 | `js/live-client.js` | Supabase client, plus a local mock when `?mock=1` is used |
 | `supabase/migrations/20270101000000_live_sessions.sql` | Tables, locked-down writes, and cleanup |
+| `supabase/migrations/20270101200000_live_function_search_path.sql` | Adds the `extensions` schema to live function search paths |
 | `netlify.toml` | Optional Netlify static publish config |
 | `render.yaml` | Left in place from the previous host; not required |
 
@@ -83,14 +84,15 @@ Self-paced progress, quiz answers, learner name, and certificates use `localStor
 
 ## Live Session setup
 
-If `config.js` still has the placeholders, the Live Session pages show **Live mode not configured yet**. Track A and Track B keep working.
+The hosted site already has `config.js` filled in for the Live Session project. If you set up a new project, follow these steps. If `config.js` still has placeholders, the Live Session pages show **Live mode not configured yet**. Track A and Track B keep working.
 
 1. Go to [https://supabase.com](https://supabase.com) and sign in. Create a free project. Wait until the project says it is ready.
 2. In the left menu, open **SQL Editor**. Click **New query**.
 3. Open `supabase/migrations/20270101000000_live_sessions.sql` from this repo, copy all of it, paste it into the SQL Editor, and click **Run**. You should see Success.
-4. In the left menu, open **Project Settings**, then **API** or **API Keys**. Copy the **Project URL**. Copy the **anon** key, or the **publishable** key if that is what your project shows. Do not copy the **service_role** or secret key.
-5. Open `config.js` in a text editor. Replace `YOUR_SUPABASE_URL` with the Project URL. Replace `YOUR_SUPABASE_ANON_KEY` with the anon or publishable key. Save the file.
-6. Upload or publish the site again if it is already hosted. Open `live-host.html`, create a session, and share the join code or QR code. Trainees open `live-join.html`.
+4. Run `supabase/migrations/20270101200000_live_function_search_path.sql` the same way. This lets the live functions find `gen_random_bytes` in Supabase’s `extensions` schema.
+5. In the left menu, open **Project Settings**, then **API** or **API Keys**. Copy the **Project URL**. Copy the **anon** key, or the **publishable** key if that is what your project shows. Do not copy the **service_role** or secret key.
+6. Open `config.js` in a text editor. Set `SUPABASE_URL` to the Project URL and `SUPABASE_ANON_KEY` to the anon or publishable key. Save the file.
+7. Upload or publish the site again if it is already hosted. Open `live-host.html`, create a session, and share the join code or QR code. Trainees open `live-join.html`.
 
 Sessions expire after 24 hours. Opening the host page also asks the database to delete expired sessions.
 
