@@ -251,7 +251,7 @@ body.track-b{--accent:var(--violet);--accent2:var(--cyan)}
 
 /* ===== forms, quiz, builder, library ===== */
 label.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}
-input[type=text],input[type=search],textarea,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:rgba(2,6,16,.55);color:var(--text)}
+input[type=text],input[type=search],input:not([type]),textarea,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:rgba(2,6,16,.55);color:var(--text)}
 textarea{min-height:92px;resize:vertical;line-height:1.5}
 .builder-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .scorebar{height:10px;border-radius:99px;background:rgba(148,163,184,.14);overflow:hidden}
@@ -310,6 +310,23 @@ table.cmp-table th{font:600 12px var(--mono);letter-spacing:.08em;text-transform
   .flow .ar{transform:rotate(90deg);width:auto}
   h1{font-size:36px}
 }
+.livepage{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:12px 20px 56px}
+.livegrid{display:grid;grid-template-columns:280px 1fr;gap:16px}
+.joincode{font:700 42px var(--mono);letter-spacing:.18em;text-align:center}
+.joinwrap{max-width:560px;margin:0 auto}
+.qbank{max-height:320px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.qpickrow{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:14px;line-height:1.4}
+.namelist{display:flex;flex-wrap:wrap;gap:8px}
+.leaders{list-style:none;display:flex;flex-direction:column;gap:8px}
+.leaders li{display:flex;justify-content:space-between;padding:8px 10px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bartrack{height:10px;border-radius:99px;background:rgba(148,163,184,.14);overflow:hidden;margin-top:6px}
+.bartrack i{display:block;height:100%;background:linear-gradient(90deg,var(--em),var(--cyan))}
+.feed{display:flex;flex-direction:column;gap:8px}
+.feeditem{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(2,6,16,.4)}
+.feeditem p{margin-top:4px;white-space:pre-wrap}
+.liveopt{width:100%}
+@media (max-width:980px){.livegrid{grid-template-columns:1fr}}
 @media print{
   .backdrop,.topbar,.sidebar,.mod-nav,.no-print,#toast{display:none!important}
   body{background:#fff;color:#111}

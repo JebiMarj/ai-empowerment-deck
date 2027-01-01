@@ -85,22 +85,43 @@
     $("#progBar").style.width = (n / TOTAL * 100) + "%";
   }
 
+  function moduleQuiz(modId) {
+    return (window.QuestionBank && QuestionBank.moduleQuestions(trackId, modId)) || [];
+  }
+  function quizStore() {
+    var st = state();
+    if (!st.quizzesV2) st.quizzesV2 = {};
+    return st;
+  }
+  function typeLabel(type) {
+    return { mcq: "Multiple choice", tf: "True / false", scenario: "Scenario", poll: "Poll", open: "Prompt challenge" }[type] || type;
+  }
   function quizHtml(modId) {
-    var qs = TRACK.quizzes[modId] || [];
-    var saved = (state().quizzes || {})[modId] || {};
-    var html = '<div class="card quiz" id="quiz"><h3>Module quiz</h3><p class="muted">Answer all questions. Instant feedback appears after each choice. Pass with at least ' + Math.ceil(qs.length * 0.67) + " correct to complete the module.</p>";
+    var qs = moduleQuiz(modId);
+    var saved = (quizStore().quizzesV2 || {})[modId] || {};
+    var gradedN = qs.filter(function (q) { return QuestionBank.graded(q); }).length;
+    var html = '<div class="card quiz" id="quiz"><h3>Module quiz</h3><p class="muted">Answer every question. Graded items show instant feedback. Polls have no right answer. Prompt challenges show a model answer and checklist after you submit. Pass with at least ' + Math.ceil(gradedN * 0.67) + " of " + gradedN + " graded questions correct.</p>";
     qs.forEach(function (q, i) {
-      html += '<div class="qcard" data-q="' + i + '"><h4>' + (i + 1) + ". " + esc(q.q) + "</h4>";
-      q.a.forEach(function (opt, j) {
-        var cls = "opt";
-        if (saved[i] !== undefined) {
-          if (j === q.c) cls += " right";
-          else if (j === saved[i]) cls += " wrong";
+      var ans = saved[i];
+      html += '<div class="qcard" data-q="' + i + '"><div class="tag" style="color:var(--cyan)">' + esc(typeLabel(q.type)) + " · " + q.points + " pts · " + q.time + 's</div><h4>' + (i + 1) + ". " + esc(q.prompt) + "</h4>";
+      if (q.type === "open") {
+        html += '<label class="fld">Your answer<textarea class="open-ans" data-q="' + i + '"' + (ans !== undefined ? " disabled" : "") + ">" + (ans && ans.text ? esc(ans.text) : "") + "</textarea></label>";
+        if (ans === undefined) html += '<button class="btn open-submit" data-q="' + i + '">Submit and reveal</button>';
+        else html += '<div class="feedback ok">Model answer</div><pre class="prompt">' + esc(q.model) + '</pre><ul class="list">' + q.checklist.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul>";
+      } else {
+        (q.options || []).forEach(function (opt, j) {
+          var cls = "opt";
+          if (ans !== undefined) {
+            if (q.type === "poll") { if (j === ans) cls += " pick"; }
+            else if (j === q.correct) cls += " right";
+            else if (j === ans) cls += " wrong";
+          }
+          html += '<button class="' + cls + '" data-q="' + i + '" data-a="' + j + '"' + (ans !== undefined ? " disabled" : "") + ">" + esc(opt) + "</button>";
+        });
+        if (ans !== undefined) {
+          if (q.type === "poll") html += '<div class="feedback ok">' + esc(q.explain) + "</div>";
+          else html += '<div class="feedback ' + (ans === q.correct ? "ok" : "no") + '">' + (ans === q.correct ? "Correct. " : "Not quite. ") + esc(q.explain) + "</div>";
         }
-        html += '<button class="' + cls + '" data-q="' + i + '" data-a="' + j + '"' + (saved[i] !== undefined ? " disabled" : "") + ">" + esc(opt) + "</button>";
-      });
-      if (saved[i] !== undefined) {
-        html += '<div class="feedback ' + (saved[i] === q.c ? "ok" : "no") + '">' + (saved[i] === q.c ? "Correct. " : "Not quite. ") + esc(q.why) + "</div>";
       }
       html += "</div>";
     });
@@ -109,53 +130,54 @@
   }
 
   function bindQuiz(modId) {
-    var qs = TRACK.quizzes[modId] || [];
-    var st = state();
-    if (!st.quizzes[modId]) st.quizzes[modId] = {};
+    var qs = moduleQuiz(modId);
+    var st = quizStore();
+    if (!st.quizzesV2[modId]) st.quizzesV2[modId] = {};
     $$("#quiz .opt").forEach(function (b) {
       b.addEventListener("click", function () {
         var qi = +b.getAttribute("data-q");
         var ai = +b.getAttribute("data-a");
-        if (st.quizzes[modId][qi] !== undefined) return;
-        st.quizzes[modId][qi] = ai;
-        A.persistTrack(trackId, { quizzes: st.quizzes });
-        var card = b.closest(".qcard");
-        $$(".opt", card).forEach(function (o) {
-          o.disabled = true;
-          var j = +o.getAttribute("data-a");
-          if (j === qs[qi].c) o.classList.add("right");
-          else if (j === ai) o.classList.add("wrong");
-        });
-        var fb = document.createElement("div");
-        fb.className = "feedback " + (ai === qs[qi].c ? "ok" : "no");
-        fb.textContent = (ai === qs[qi].c ? "Correct. " : "Not quite. ") + qs[qi].why;
-        card.appendChild(fb);
-        finishQuiz(modId);
+        if (st.quizzesV2[modId][qi] !== undefined) return;
+        st.quizzesV2[modId][qi] = ai;
+        A.persistTrack(trackId, { quizzesV2: st.quizzesV2 });
+        render();
+      });
+    });
+    $$("#quiz .open-submit").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var qi = +b.getAttribute("data-q");
+        var box = $('.open-ans[data-q="' + qi + '"]');
+        var text = (box && box.value || "").trim();
+        if (!text) return;
+        st.quizzesV2[modId][qi] = { text: text };
+        A.persistTrack(trackId, { quizzesV2: st.quizzesV2 });
+        render();
       });
     });
     finishQuiz(modId);
   }
 
   function finishQuiz(modId) {
-    var qs = TRACK.quizzes[modId] || [];
-    var saved = (state().quizzes || {})[modId] || {};
+    var qs = moduleQuiz(modId);
+    var saved = (quizStore().quizzesV2 || {})[modId] || {};
     var answered = Object.keys(saved).length;
     if (answered < qs.length) return;
+    var gradedQs = qs.filter(function (q) { return QuestionBank.graded(q); });
     var correct = 0;
-    qs.forEach(function (q, i) { if (saved[i] === q.c) correct++; });
-    var need = Math.ceil(qs.length * 0.67);
+    qs.forEach(function (q, i) { if (QuestionBank.graded(q) && saved[i] === q.correct) correct++; });
+    var need = Math.ceil(gradedQs.length * 0.67);
     var box = $("#quizResult");
     if (!box) return;
     if (correct >= need) {
       A.markModule(trackId, modId);
-      box.innerHTML = '<div class="status ok">Passed — ' + correct + " / " + qs.length + ". Module complete.</div>";
+      box.innerHTML = '<div class="status ok">Passed — ' + correct + " / " + gradedQs.length + " graded questions. Module complete.</div>";
     } else {
-      box.innerHTML = '<div class="status">Score ' + correct + " / " + qs.length + '. Need ' + need + ' to pass. <button class="btn" id="retryQuiz" style="margin-left:8px">Retry quiz</button></div>';
+      box.innerHTML = '<div class="status">Score ' + correct + " / " + gradedQs.length + '. Need ' + need + ' to pass. <button class="btn" id="retryQuiz" style="margin-left:8px">Retry quiz</button></div>';
       var retry = $("#retryQuiz");
       if (retry) retry.addEventListener("click", function () {
-        var st = state();
-        st.quizzes[modId] = {};
-        A.persistTrack(trackId, { quizzes: st.quizzes });
+        var st = quizStore();
+        st.quizzesV2[modId] = {};
+        A.persistTrack(trackId, { quizzesV2: st.quizzesV2 });
         render();
       });
     }
