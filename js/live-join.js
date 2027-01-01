@@ -17,6 +17,9 @@
   var state = null;
   var stopWatch = null;
   var chosen = null;
+  var lastQuestionId = null;
+  var lastScore = null;
+  var timerPaint = null;
 
   function renderJoin() {
     root.innerHTML = '<div class="joinwrap"><div class="eyebrow"><b>Join</b> Live session</div><h2>Enter the <em>join code</em></h2>' +
@@ -47,6 +50,10 @@
       html += '<div class="card"><h2>You\'re in</h2><p class="lede">Wait for the trainer to push the first question. ' + state.participant_count + " joined.</p></div></div>";
       root.innerHTML = html; return;
     }
+    if (window.Reach) {
+      if (lastQuestionId !== q.id) { Reach.resetCountdown("join", q.time || 30); lastQuestionId = q.id; }
+      html += '<div id="joinTimer">' + Reach.timerHtml(Reach.countdown("join", q.time || 30), q.time || 30) + "</div>";
+    }
     html += '<div class="card stack"><div class="tag" style="color:var(--cyan)">' + esc(q.type) + " · " + q.points + " pts</div><h2>" + esc(q.prompt) + "</h2>";
     if (state.my_answer) {
       html += '<div class="status ok">Answer submitted' + (state.my_answer.points ? " · +" + state.my_answer.points + " pts" : "") + "</div>";
@@ -68,6 +75,17 @@
     }
     html += '<p class="muted" id="playErr"></p></div></div>';
     root.innerHTML = html;
+    if (window.Reach) {
+      if (timerPaint) clearInterval(timerPaint);
+      timerPaint = setInterval(function () {
+        var box = $("#joinTimer");
+        if (!box) return;
+        box.innerHTML = Reach.timerHtml(Reach.countdown("join", q.time || 30), q.time || 30);
+      }, 250);
+      var score = state.score || 0;
+      if (lastScore != null && score > lastScore) Reach.burst();
+      lastScore = score;
+    }
     document.querySelectorAll(".liveopt").forEach(function (b) {
       b.onclick = function () { chosen = +b.getAttribute("data-i"); renderPlay(); };
     });

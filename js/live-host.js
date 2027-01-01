@@ -16,6 +16,11 @@
   try { saved = JSON.parse(localStorage.getItem(hostKey) || "null"); } catch (e) {}
   var snap = null;
   var stopWatch = null;
+  var lastQuestionId = null;
+  var lastAnswerCount = 0;
+  var lastScoreSum = 0;
+  var primed = false;
+  var timerPaint = null;
 
   function selectedQuestions() {
     var track = $("#pickTrack").value;
@@ -112,6 +117,10 @@
     html += '<div class="card stack"><div class="row between"><h3>' + (q ? "Question " + q.position + " · " + esc(q.type) : "Lobby") + '</h3><span class="muted">' + answers.length + " / " + snap.participants.length + " answered</span></div>";
     if (!q) html += '<p class="muted">Push the first question when the room is ready.</p>';
     else {
+      if (window.Reach) {
+        if (lastQuestionId !== q.id) { Reach.resetCountdown("host", q.time || 30); lastQuestionId = q.id; lastAnswerCount = 0; }
+        html += '<div id="hostTimer">' + Reach.timerHtml(Reach.countdown("host", q.time || 30), q.time || 30) + "</div>";
+      }
       html += "<h3>" + esc(q.prompt) + "</h3>";
       if (q.options) html += bars(q, answers);
       if (q.type === "open" || q.type === "poll") {
@@ -135,6 +144,19 @@
     }).join("") + "</div></div>";
     root.innerHTML = html;
     drawQr();
+    if (window.Reach && q) {
+      if (timerPaint) clearInterval(timerPaint);
+      timerPaint = setInterval(function () {
+        var box = $("#hostTimer");
+        if (!box) return;
+        box.innerHTML = Reach.timerHtml(Reach.countdown("host", q.time || 30), q.time || 30);
+      }, 250);
+      var scoreSum = snap.participants.reduce(function (n, p) { return n + (p.score || 0); }, 0);
+      if (primed && (answers.length > lastAnswerCount || scoreSum > lastScoreSum)) Reach.burst();
+      primed = true;
+      lastAnswerCount = answers.length;
+      lastScoreSum = scoreSum;
+    }
     $("#newSession").onclick = function () { localStorage.removeItem(hostKey); saved = null; if (stopWatch) stopWatch(); renderSetup(); };
     $("#pushBtn").onclick = function () {
       var next = snap.questions.filter(function (item) { return item.status === "queued"; })[0];

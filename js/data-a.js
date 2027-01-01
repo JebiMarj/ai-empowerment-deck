@@ -286,7 +286,7 @@ Do not invent a discount. Use placeholders for price and times. Do not include a
           </div>
           <div class="card timer" id="timer">
             <div class="tag" style="color:var(--cyan)">Live workshop timer</div>
-            <div class="ringwrap"><svg width="220" height="220" viewBox="0 0 270 270"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#67e8f9"/></linearGradient></defs><circle class="track" cx="135" cy="135" r="118" fill="none" stroke-width="12"/><circle class="prog" id="ring" cx="135" cy="135" r="118" fill="none" stroke-width="12"/></svg>
+            <div class="ringwrap"><svg width="220" height="220" viewBox="0 0 270 270"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7931E"/><stop offset="1" stop-color="#E4396E"/></linearGradient></defs><circle class="track" cx="135" cy="135" r="118" fill="none" stroke-width="12"/><circle class="prog" id="ring" cx="135" cy="135" r="118" fill="none" stroke-width="12"/></svg>
               <div class="time"><div class="big" id="tDisplay">5:00</div><div class="lab" id="tLabel">Ready</div></div></div>
             <div class="tctrl"><button class="go" id="tStart">▶ Start</button><button id="tPause">❚❚ Pause</button><button id="tReset">↺ Reset</button></div>
             <p class="muted" style="text-align:center;font-size:14px"><b style="color:var(--text)">Exercise:</b> Pick a real task type from your week, write a 5-part prompt with placeholders, run it in ChatGPT or Claude, and review the result.</p>

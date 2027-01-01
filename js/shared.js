@@ -170,43 +170,62 @@
     return html;
   }
 
+  var certLogo = new Image();
+  certLogo.src = "assets/create-reach-logo-header.webp";
+
   function drawCertificate(canvas, opts) {
     var ctx = canvas.getContext("2d");
     var w = canvas.width, h = canvas.height;
-    ctx.fillStyle = "#f8fafc";
+    ctx.fillStyle = "#FBF8F2";
     ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = "#0f766e";
+    ctx.strokeStyle = "#E4396E";
     ctx.lineWidth = 18;
     ctx.strokeRect(24, 24, w - 48, h - 48);
-    ctx.strokeStyle = "#67e8f9";
+    ctx.strokeStyle = "#F7931E";
     ctx.lineWidth = 3;
     ctx.strokeRect(42, 42, w - 84, h - 84);
-    ctx.fillStyle = "#0f766e";
-    ctx.font = "600 22px Inter, sans-serif";
+    if (certLogo.complete && certLogo.naturalWidth) {
+      var lw = 280, lh = lw * (certLogo.naturalHeight / certLogo.naturalWidth);
+      ctx.drawImage(certLogo, (w - lw) / 2, 70, lw, lh);
+    }
+    ctx.fillStyle = "#68648C";
+    ctx.font = "600 22px Roboto, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("CREATE & REACH  ·  VA TRAINING", w / 2, 120);
-    ctx.fillStyle = "#0f172a";
-    ctx.font = "700 54px 'Space Grotesk', sans-serif";
-    ctx.fillText("Certificate of Completion", w / 2, 200);
-    ctx.fillStyle = "#334155";
-    ctx.font = "400 22px Inter, sans-serif";
-    ctx.fillText("This certifies that", w / 2, 270);
-    ctx.fillStyle = "#0f766e";
-    ctx.font = "700 42px 'Space Grotesk', sans-serif";
-    ctx.fillText(opts.name || "Learner", w / 2, 340);
-    ctx.fillStyle = "#334155";
-    ctx.font = "400 22px Inter, sans-serif";
-    ctx.fillText("has completed", w / 2, 400);
-    ctx.fillStyle = "#0f172a";
-    ctx.font = "600 28px Inter, sans-serif";
-    ctx.fillText(opts.trackName, w / 2, 450);
-    ctx.fillStyle = "#475569";
-    ctx.font = "400 20px Inter, sans-serif";
-    ctx.fillText("AI Empowerment 2.0  ·  " + (opts.date || ""), w / 2, 510);
-    ctx.fillText("Static training record stored on this device only", w / 2, 560);
-    ctx.fillStyle = "#0f766e";
-    ctx.font = "600 18px Inter, sans-serif";
-    ctx.fillText("Human review, always.", w / 2, 640);
+    ctx.fillText("CREATE & REACH  ·  VA TRAINING", w / 2, 210);
+    ctx.fillStyle = "#20252B";
+    ctx.font = "700 54px Roboto, sans-serif";
+    ctx.fillText("Certificate of Completion", w / 2, 280);
+    ctx.fillStyle = "#55585C";
+    ctx.font = "400 22px Roboto, sans-serif";
+    ctx.fillText("This certifies that", w / 2, 350);
+    ctx.fillStyle = "#E4396E";
+    ctx.font = "700 42px Roboto, sans-serif";
+    ctx.fillText(opts.name || "Learner", w / 2, 415);
+    ctx.fillStyle = "#55585C";
+    ctx.font = "400 22px Roboto, sans-serif";
+    ctx.fillText("has completed", w / 2, 470);
+    ctx.fillStyle = "#20252B";
+    ctx.font = "600 28px Roboto, sans-serif";
+    ctx.fillText(opts.trackName, w / 2, 520);
+    ctx.fillStyle = "#68648C";
+    ctx.font = "400 20px Roboto, sans-serif";
+    ctx.fillText("AI Empowerment 2.0  ·  " + (opts.date || ""), w / 2, 575);
+    ctx.fillText("Static training record stored on this device only", w / 2, 615);
+    ctx.fillStyle = "#E4396E";
+    ctx.font = "600 18px Roboto, sans-serif";
+    ctx.fillText("Human review, always.", w / 2, 680);
+  }
+
+  function drawCertificateWhenReady(canvas, opts, done) {
+    function paint() {
+      drawCertificate(canvas, opts);
+      if (done) done();
+    }
+    if (certLogo.complete) paint();
+    else {
+      certLogo.onload = paint;
+      certLogo.onerror = paint;
+    }
   }
 
   global.AIA = {
@@ -214,6 +233,7 @@
     load: load, save: save, trackState: trackState, persistTrack: persistTrack,
     moduleDone: moduleDone, markModule: markModule, completedCount: completedCount,
     toast: toast, copyText: copyText, toolUrl: toolUrl, openLinks: openLinks,
-    scorePrompt: scorePrompt, renderChecker: renderChecker, drawCertificate: drawCertificate
+    scorePrompt: scorePrompt, renderChecker: renderChecker, drawCertificate: drawCertificate,
+    drawCertificateWhenReady: drawCertificateWhenReady
   };
 })(window);

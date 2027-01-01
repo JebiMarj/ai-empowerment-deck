@@ -7,26 +7,28 @@
 <meta name="description" content="Static training site for Create &amp; Reach: VA prompting with ChatGPT and Claude, plus a team-lead track that chains Grok, ChatGPT, and Claude." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="icon" href="assets/cnr-favicon.webp" type="image/webp" />
 <link rel="stylesheet" href="css/app.css" />
 </head>
 <body>
 <div class="backdrop"><div class="grid"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
 <div class="wrap">
   <header class="land-top">
-    <div class="brand"><div class="logo">C&amp;R</div><div><strong>Create &amp; Reach</strong> · AI Empowerment 2.0</div></div>
+    <a class="brand" href="index.html"><img class="brand-logo" src="assets/create-reach-logo-header.webp" alt="Create &amp; Reach Virtual Assistant Services" /><div><strong>AI Empowerment 2.0</strong></div></a>
     <div class="row"><a class="btn" href="live-host.html">Host live session</a><a class="btn" href="live-join.html">Join live session</a></div>
   </header>
 
   <section class="hero">
     <div class="eyebrow"><b>2.0</b> Choose your track</div>
+    <div class="xp-row"><span class="xp-badge">XP ready</span><span class="xp-badge">Track A · VAs</span><span class="xp-badge">Track B · Leads</span></div>
     <h1>AI Empowerment for <em>cleaning-business teams</em></h1>
     <p class="sub">Two self-paced tracks. Track A teaches VAs to prompt ChatGPT and Claude. Track B teaches leads and admins to chain Grok, ChatGPT, and Claude. Everything runs in the browser — progress stays on this device.</p>
     <div class="chips">
       <span class="pill" style="color:var(--gpt)"><span class="dot"></span>ChatGPT</span>
       <span class="pill" style="color:var(--claude)"><span class="dot"></span>Claude</span>
       <span class="pill" style="color:var(--violet)"><span class="dot"></span>Grok on Track B</span>
-      <span class="pill" style="color:#fda4af"><span class="dot"></span>Human review, always</span>
+      <span class="pill" style="color:var(--rose)"><span class="dot"></span>Human review, always</span>
     </div>
   </section>
 
@@ -77,6 +79,7 @@
   </footer>
 </div>
 <script src="js/shared.js"></script>
+<script src="js/reach.js"></script>
 <script>
 (function(){
   function paint(track, label, bar){

@@ -83,6 +83,14 @@
     var n = doneCount();
     $("#progLabel").textContent = n + " / " + TOTAL + " modules";
     $("#progBar").style.width = (n / TOTAL * 100) + "%";
+    var arc = $("#progArc");
+    if (arc) {
+      var circ = 2 * Math.PI * 22;
+      arc.style.strokeDasharray = String(circ);
+      arc.style.strokeDashoffset = String(circ * (1 - n / TOTAL));
+    }
+    var xp = $("#xpBadge");
+    if (xp) xp.textContent = (n * 100) + " XP";
   }
 
   function moduleQuiz(modId) {
@@ -140,6 +148,7 @@
         if (st.quizzesV2[modId][qi] !== undefined) return;
         st.quizzesV2[modId][qi] = ai;
         A.persistTrack(trackId, { quizzesV2: st.quizzesV2 });
+        if (QuestionBank.graded(qs[qi]) && ai === qs[qi].correct && window.Reach) window.Reach.burst();
         render();
       });
     });
@@ -339,7 +348,7 @@
     if (!ready) html += '<div class="status">Finish every module quiz to unlock the certificate.</div>';
     var canExport = ready && !!st.certDate;
     html += '<div class="row"><button class="btn primary" id="makeCert"' + (ready ? "" : " disabled") + ">Generate certificate</button><button class=\"btn\" id=\"printCert\"" + (canExport ? "" : " disabled") + ">Print</button><button class=\"btn\" id=\"dlCert\"" + (canExport ? "" : " disabled") + ">Download PNG</button></div></div>";
-    html += '<div class="cert-preview" id="certPreview"><p>Create & Reach · VA Training</p><h2>Certificate of Completion</h2><p>This certifies that</p><div class="who-name" id="certWho">' + esc(st.name || "Learner") + "</div><p>has completed</p><p><strong>" + esc(TRACK.name) + "</strong></p><p>AI Empowerment 2.0 · " + esc(st.certDate || "") + "</p></div>";
+    html += '<div class="cert-preview" id="certPreview"><img class="cert-logo" src="assets/create-reach-logo-header.webp" alt="Create &amp; Reach Virtual Assistant Services" /><p>Create &amp; Reach · VA Training</p><h2>Certificate of Completion</h2><p>This certifies that</p><div class="who-name" id="certWho">' + esc(st.name || "Learner") + "</div><p>has completed</p><p><strong>" + esc(TRACK.name) + "</strong></p><p>AI Empowerment 2.0 · " + esc(st.certDate || "") + "</p></div>";
     html += '<canvas id="certCanvas" class="hidden" width="1400" height="900"></canvas>';
     $("#main").innerHTML = html;
     $("#makeCert").addEventListener("click", function () {
@@ -354,11 +363,12 @@
     $("#dlCert").addEventListener("click", function () {
       if (doneCount() !== TOTAL || !state().certDate) return;
       var canvas = $("#certCanvas");
-      A.drawCertificate(canvas, { name: ($("#certName").value || state().name || "Learner").trim(), trackName: TRACK.name, date: state().certDate || new Date().toLocaleDateString("en-US") });
-      var a = document.createElement("a");
-      a.href = canvas.toDataURL("image/png");
-      a.download = "ai-empowerment-certificate.png";
-      a.click();
+      A.drawCertificateWhenReady(canvas, { name: ($("#certName").value || state().name || "Learner").trim(), trackName: TRACK.name, date: state().certDate || new Date().toLocaleDateString("en-US") }, function () {
+        var a = document.createElement("a");
+        a.href = canvas.toDataURL("image/png");
+        a.download = "ai-empowerment-certificate.png";
+        a.click();
+      });
     });
   }
 
@@ -373,7 +383,7 @@
     if (on && k) { k.style.left = on.offsetLeft + "px"; k.style.width = on.offsetWidth + "px"; }
     var p = $("#baPrompt");
     p.innerHTML = BA[v].html.replace(/\[[^\]]+\]/g, function (m) { return '<span class="ph">' + m + "</span>"; });
-    p.style.borderColor = v === "after" ? "rgba(16,185,129,.45)" : "rgba(251,113,133,.4)";
+    p.style.borderColor = v === "after" ? "rgba(228,57,110,.45)" : "rgba(196,42,92,.4)";
     $("#baVerdict").innerHTML = BA[v].verdict.map(function (x) {
       return '<div class="card ' + x[0] + '"><b>' + (x[0] === "good" ? "✓ " : "✕ ") + x[1] + "</b>" + x[2] + "</div>";
     }).join("");
