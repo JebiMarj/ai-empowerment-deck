@@ -148,7 +148,17 @@
         var qi = +b.getAttribute("data-q");
         var box = $('.open-ans[data-q="' + qi + '"]');
         var text = (box && box.value || "").trim();
-        if (!text) return;
+        if (!text) {
+          var card = b.closest(".qcard");
+          var msg = card && card.querySelector(".open-need");
+          if (!msg && card) {
+            msg = document.createElement("div");
+            msg.className = "feedback no open-need";
+            card.appendChild(msg);
+          }
+          if (msg) msg.textContent = "Write an answer before you submit.";
+          return;
+        }
         st.quizzesV2[modId][qi] = { text: text };
         A.persistTrack(trackId, { quizzesV2: st.quizzesV2 });
         render();
@@ -327,7 +337,8 @@
     html += '<div class="card stack no-print"><label class="fld">Your name<input type="text" id="certName" maxlength="60" value="' + esc(st.name || "") + '" placeholder="First and last name"></label>';
     html += '<p class="muted">Progress: ' + n + " / " + TOTAL + " modules complete.</p>";
     if (!ready) html += '<div class="status">Finish every module quiz to unlock the certificate.</div>';
-    html += '<div class="row"><button class="btn primary" id="makeCert"' + (ready ? "" : " disabled") + ">Generate certificate</button><button class=\"btn\" id=\"printCert\">Print</button><button class=\"btn\" id=\"dlCert\">Download PNG</button></div></div>";
+    var canExport = ready && !!st.certDate;
+    html += '<div class="row"><button class="btn primary" id="makeCert"' + (ready ? "" : " disabled") + ">Generate certificate</button><button class=\"btn\" id=\"printCert\"" + (canExport ? "" : " disabled") + ">Print</button><button class=\"btn\" id=\"dlCert\"" + (canExport ? "" : " disabled") + ">Download PNG</button></div></div>";
     html += '<div class="cert-preview" id="certPreview"><p>Create & Reach · VA Training</p><h2>Certificate of Completion</h2><p>This certifies that</p><div class="who-name" id="certWho">' + esc(st.name || "Learner") + "</div><p>has completed</p><p><strong>" + esc(TRACK.name) + "</strong></p><p>AI Empowerment 2.0 · " + esc(st.certDate || "") + "</p></div>";
     html += '<canvas id="certCanvas" class="hidden" width="1400" height="900"></canvas>';
     $("#main").innerHTML = html;
@@ -339,8 +350,9 @@
       $("#certWho").textContent = name;
       renderCertificate();
     });
-    $("#printCert").addEventListener("click", function () { window.print(); });
+    $("#printCert").addEventListener("click", function () { if (doneCount() === TOTAL && state().certDate) window.print(); });
     $("#dlCert").addEventListener("click", function () {
+      if (doneCount() !== TOTAL || !state().certDate) return;
       var canvas = $("#certCanvas");
       A.drawCertificate(canvas, { name: ($("#certName").value || state().name || "Learner").trim(), trackName: TRACK.name, date: state().certDate || new Date().toLocaleDateString("en-US") });
       var a = document.createElement("a");

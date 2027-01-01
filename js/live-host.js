@@ -4,6 +4,8 @@
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var root = $("#liveRoot");
   var hostKey = "cnr-live-host";
+  var joinLink = document.querySelector('a[href="live-join.html"]');
+  if (joinLink && location.search) joinLink.href = "live-join.html" + location.search;
 
   if (!LiveAPI.configured) {
     root.innerHTML = '<div class="card"><h2>Live mode not configured yet</h2><p class="lede">Add your Supabase URL and anon key to <span class="mono">config.js</span>, then run the SQL migration. The self-paced tracks still work without this.</p><p style="margin-top:14px"><a class="btn" href="index.html">Back to tracks</a></p></div>';

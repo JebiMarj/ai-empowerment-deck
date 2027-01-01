@@ -4,6 +4,10 @@ Training site for Create & Reach. The self-paced tracks are static HTML/CSS/JS a
 
 The original 12-slide deck is folded into **Track A**. Track B is new material for team leads, admins, and managers. **Live Session** is optional and uses a free Supabase project.
 
+## Design concepts
+
+Three mockup directions live in `design-concepts/`. They do not change the current site. Open `design-concepts/concept-1.html`, `concept-2.html`, or `concept-3.html` and use the tabs for Landing, Module, and Live host.
+
 ## Open locally
 
 Open `index.html` in a browser, or serve the folder:

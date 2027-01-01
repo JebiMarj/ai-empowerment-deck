@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hearth · Design concept 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#f4efe6;--ink:#2b241c;--muted:#6f6458;--card:#fffaf3;--line:#e6d9c8;--clay:#c45c26;--leaf:#2f6b4f;--sun:#f0c36a}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Nunito,sans-serif}
+.bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:rgba(244,239,230,.92);border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:10px;align-items:center;font-weight:800}
+.logo{width:36px;height:36px;border-radius:14px;background:var(--leaf);color:#fff;display:grid;place-items:center}
+.tabs{display:flex;gap:8px} .tabs button{border:0;background:#efe4d4;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:800;color:var(--muted)}
+.tabs button.on{background:var(--clay);color:#fff}
+.note{max-width:1080px;margin:16px auto 0;padding:0 24px;color:var(--muted)}
+main{max-width:1080px;margin:0 auto;padding:24px}
+.view{display:none} .view.on{display:block;animation:rise .45s ease}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1,h2,h3{font-family:Fraunces,serif;margin:0;letter-spacing:-.03em}
+h1{font-size:58px;line-height:1.02;max-width:740px} h2{font-size:40px}
+.lede{color:var(--muted);font-size:18px;max-width:620px}
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:18px;align-items:center}
+.art{height:280px;border-radius:32px;background:
+radial-gradient(circle at 30% 30%, #f6d7a8, transparent 40%),
+radial-gradient(circle at 70% 60%, #b7d7c6, transparent 42%), #efe2cf;
+position:relative;overflow:hidden}
+.art span{position:absolute;border-radius:24px;background:#fffaf3;border:1px solid var(--line);padding:10px 12px;font-weight:800}
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:24px;box-shadow:0 10px 30px rgba(80,50,20,.05)}
+.icon{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:#f3e1cf;font-size:22px}
+.btn{border:0;border-radius:999px;padding:12px 18px;background:var(--leaf);color:#fff;font-weight:800;cursor:pointer}
+.lesson{display:grid;grid-template-columns:230px 1fr;gap:16px}
+.nav a{display:block;text-decoration:none;color:var(--muted);padding:8px 0;font-weight:800} .nav a.on{color:var(--clay)}
+.opt{display:block;width:100%;text-align:left;margin-top:10px;padding:14px 16px;border-radius:18px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:700}
+.opt.on{border-color:var(--clay);background:#fff4ec}
+.live{display:grid;grid-template-columns:.8fr 1.2fr;gap:16px}
+.code{font-family:Fraunces,serif;font-size:52px;letter-spacing:.08em}
+.chip{display:inline-block;margin:6px 6px 0 0;padding:6px 12px;border-radius:999px;background:#e7f2ec;color:var(--leaf);font-weight:800}
+@media (max-width:800px){h1{font-size:40px}.hero,.tracks,.lesson,.live{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><span class="logo">C&amp;R</span> Hearth</div>
+  <div class="tabs">
+    <button class="on" data-view="land">Landing</button>
+    <button data-view="mod">Module</button>
+    <button data-view="live">Live host</button>
+  </div>
+</header>
+<p class="note">Concept 3 · Hearth — a warm Create &amp; Reach brand with rounded cards and friendly marks. Mockup only; the current site is unchanged.</p>
+<main>
+  <section class="view on" id="land">
+    <div class="hero">
+      <div>
+        <h1>A friendlier place to learn the daily work.</h1>
+        <p class="lede">Warm, clear, and made for non-technical VAs. Pick a track, practice a prompt, and keep a human review on every send.</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <span style="left:24px;top:28px">Quote follow-up</span>
+        <span style="right:22px;top:88px">Check the price</span>
+        <span style="left:48px;bottom:32px">Human review</span>
+      </div>
+    </div>
+    <div class="tracks">
+      <article class="card">
+        <div class="icon">✎</div>
+        <h3 style="margin-top:12px">VA Prompting Track</h3>
+        <p class="lede">ChatGPT and Claude for the messages VAs send every day.</p>
+        <button class="btn">Start Track A</button>
+      </article>
+      <article class="card">
+        <div class="icon">◎</div>
+        <h3 style="margin-top:12px">Team Workflow Track</h3>
+        <p class="lede">Leads chain Grok, ChatGPT, and Claude, then review.</p>
+        <button class="btn">Start Track B</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="view" id="mod">
+    <div class="lesson">
+      <nav class="nav card">
+        <a href="#mod">Why prompting matters</a>
+        <a class="on" href="#mod">Anatomy of a prompt</a>
+        <a href="#mod">Prompt makeovers</a>
+        <a href="#mod">Safety rules</a>
+      </nav>
+      <article class="card">
+        <h2>Anatomy of a great prompt</h2>
+        <p class="lede">Five friendly parts: role, context, task, format, and constraints.</p>
+        <div class="card" style="margin-top:16px;background:#f7f1e6">
+          <strong>Try this</strong>
+          <p>You are the office assistant for BrightPath Cleaning. Write a short follow-up. Use [PRICE]. Do not invent a discount.</p>
+        </div>
+        <h3 style="margin-top:22px">Which five parts make a strong prompt?</h3>
+        <button class="opt">Title, emoji, length, color, font</button>
+        <button class="opt">Role, context, task, format, constraints</button>
+        <button class="opt">Only the task</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="view" id="live">
+    <h2>Live Session host</h2>
+    <p class="lede">A warm room view: who is here, the join code, and how the answers are landing.</p>
+    <div class="live" style="margin-top:16px">
+      <article class="card">
+        <div class="icon">⌂</div>
+        <h3 style="margin-top:12px">Join code</h3>
+        <div class="code">K7M2QP</div>
+        <button class="btn">Push next question</button>
+      </article>
+      <article class="card">
+        <h3>Who joined</h3>
+        <div><span class="chip">Ava</span><span class="chip">Ben</span><span class="chip">Cara</span></div>
+        <h3 style="margin-top:18px">Answers so far</h3>
+        <p>3 of 3 answered. Most chose the five-part formula.</p>
+      </article>
+    </div>
+  </section>
+</main>
+<script>
+document.querySelectorAll(".tabs button").forEach(function(btn){
+  btn.onclick=function(){
+    document.querySelectorAll(".tabs button").forEach(function(b){b.classList.toggle("on", b===btn)});
+    document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on", v.id===btn.dataset.view)});
+  };
+});
+document.querySelectorAll(".opt").forEach(function(btn){
+  btn.onclick=function(){ document.querySelectorAll(".opt").forEach(function(b){b.classList.toggle("on", b===btn)}); };
+});
+</script>
+</body>
+</html>
