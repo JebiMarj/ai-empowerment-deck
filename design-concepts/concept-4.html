@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Reach · Design concept 4 · Create &amp; Reach</title>
+<link rel="icon" href="../assets/cnr-favicon.webp" type="image/webp" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --pink:#E4396E; --purple:#68648C; --orange:#F7931E; --ink:#20252B; --muted:#55585C;
+  --paper:#FBF8F2; --white:#fff; --line:#E6E6E6; --soft:#FDEEF3;
+  --shadow:0 18px 40px rgba(32,37,43,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:400 16px/1.55 Roboto,Arial,sans-serif;background:var(--paper);overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+.mesh{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;animation:drift 16s ease-in-out infinite}
+.b1{width:420px;height:420px;background:#F6C4D4;top:-120px;left:-80px}
+.b2{width:380px;height:380px;background:#F8D7A8;right:-90px;top:80px;animation-delay:-5s}
+.b3{width:340px;height:340px;background:#D8D5E6;left:40%;bottom:-140px;animation-delay:-9s}
+@keyframes drift{50%{transform:translate(30px,-24px) scale(1.08)}}
+#fx{position:fixed;inset:0;z-index:40;pointer-events:none}
+.wrap{position:relative;z-index:1}
+.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 22px;background:rgba(251,248,242,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.logo{height:52px;width:auto}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;color:var(--muted)}
+.tabs button.on{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 8px 20px rgba(228,57,110,.25)}
+.note{max-width:1120px;margin:14px auto 0;padding:0 22px;color:var(--muted);font-size:14px}
+main{max-width:1120px;margin:0 auto;padding:22px}
+.view{display:none}
+.view.on{display:block;animation:up .45s ease}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1,h2,h3{margin:0;letter-spacing:-.03em;line-height:1.05}
+h1{font-size:clamp(36px,6vw,68px);font-weight:900}
+h2{font-size:clamp(28px,4vw,44px);font-weight:900}
+.kicker{color:var(--pink);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.lede{color:var(--muted);font-size:18px;max-width:620px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;padding:18px 0 10px}
+.hero-art{position:relative;min-height:340px}
+.hero-art svg{width:100%;height:auto;filter:drop-shadow(0 18px 30px rgba(104,100,140,.18))}
+.float{position:absolute;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:var(--shadow);font-weight:700;animation:bob 4.5s ease-in-out infinite}
+.float.a{left:8px;bottom:18px}
+.float.b{right:6px;top:24px;animation-delay:-1.6s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.tilt{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow);transform-style:preserve-3d;transition:transform .18s ease, box-shadow .18s ease}
+.tilt:hover{box-shadow:0 22px 50px rgba(228,57,110,.16), 0 0 0 1px rgba(228,57,110,.18)}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 10px;background:var(--soft);color:var(--pink);font-size:12px;font-weight:800}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:var(--pink);color:#fff;font-weight:800;box-shadow:0 10px 24px rgba(228,57,110,.24);transition:transform .18s ease, background .18s ease}
+.btn:hover{transform:translateY(-2px);background:var(--purple)}
+.btn.orange{background:var(--orange);box-shadow:0 10px 24px rgba(247,147,30,.28)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.lesson{display:grid;grid-template-columns:250px 1fr;gap:18px}
+.side a{display:block;padding:8px 0;color:var(--muted);text-decoration:none;font-weight:700}
+.side a.on{color:var(--pink)}
+.ringwrap{display:flex;gap:16px;align-items:center}
+.ring{width:92px;height:92px}
+.ring circle{fill:none;stroke-width:8}
+.ring .track{stroke:#F0EEF6}
+.ring .prog{stroke:var(--pink);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;stroke-dasharray:226;stroke-dashoffset:150;animation:fill 1.2s ease forwards}
+@keyframes fill{to{stroke-dashoffset:68}}
+.opt{display:block;width:100%;text-align:left;margin-top:10px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:#fff;font-weight:700;transition:transform .15s ease, border-color .15s ease, background .15s ease}
+.opt:hover{transform:translateY(-2px);border-color:var(--pink)}
+.opt.right{background:#EAF7EF;border-color:#1F8A4C;color:#146C38}
+.opt.wrong{background:#FDEEF3;border-color:var(--pink)}
+.xp{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.livegrid{display:grid;grid-template-columns:280px 1fr;gap:16px}
+.timer{width:120px;height:120px;margin:8px auto;position:relative}
+.timer svg{transform:rotate(-90deg)}
+.timer b{position:absolute;inset:0;display:grid;place-items:center;font-size:28px}
+.bars div{margin-top:10px}
+.bar{height:12px;border-radius:99px;background:#F0EEF6;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--pink));transition:width .8s ease}
+.phone{width:min(390px,100%);margin:0 auto;border:10px solid #20252B;border-radius:36px;background:#fff;overflow:hidden;box-shadow:var(--shadow)}
+.phone .screen{padding:18px 16px 24px;min-height:640px;background:linear-gradient(180deg,#fff,#FBF8F2)}
+.leaders{list-style:none;padding:0;margin:10px 0 0}
+.leaders li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-weight:700}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .5s ease, transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:860px){
+  .hero,.tracks,.lesson,.livegrid{grid-template-columns:1fr}
+  .top{align-items:flex-start;flex-direction:column}
+  .logo{height:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="mesh" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header class="top">
+    <img class="logo" src="../assets/create-reach-logo-header.webp" alt="Create &amp; Reach Virtual Assistant Services" />
+    <div class="tabs" role="tablist">
+      <button class="on" data-view="land">Landing</button>
+      <button data-view="mod">Module</button>
+      <button data-view="live">Live host</button>
+      <button data-view="phone">Participant</button>
+    </div>
+  </header>
+  <p class="note">Concept 4 · Reach — Create &amp; Reach brand, modernized with energetic training graphics. Mockup only; the current site is unchanged.</p>
+  <main>
+    <section class="view on" id="land">
+      <div class="hero">
+        <div>
+          <div class="kicker">Create &amp; Reach · AI Empowerment</div>
+          <h1>Train the team that keeps cleaning businesses moving.</h1>
+          <p class="lede">A brighter C&amp;R classroom: real brand colors, a little game energy, and the same human review on every customer message.</p>
+          <div class="xp">
+            <span class="badge">XP ready</span>
+            <span class="badge">Track A · VAs</span>
+            <span class="badge">Track B · Leads</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 520 360" role="img">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7931E"/><stop offset="1" stop-color="#E4396E"/></linearGradient>
+            </defs>
+            <circle cx="168" cy="168" r="118" fill="#fff" stroke="#E6E6E6"/>
+            <circle cx="214" cy="78" r="22" fill="#F7931E"/>
+            <path d="M118 176c0-46 34-78 78-78 28 0 52 14 66 36" fill="none" stroke="url(#g1)" stroke-width="22" stroke-linecap="round"/>
+            <path d="M112 214c18 34 58 52 98 40" fill="none" stroke="#E4396E" stroke-width="18" stroke-linecap="round"/>
+            <circle cx="112" cy="214" r="14" fill="#E4396E"/>
+            <circle cx="214" cy="258" r="12" fill="#E4396E"/>
+            <rect x="292" y="78" width="190" height="78" rx="18" fill="#fff" stroke="#E6E6E6"/>
+            <rect x="292" y="172" width="190" height="78" rx="18" fill="#fff" stroke="#E6E6E6"/>
+            <rect x="292" y="266" width="190" height="58" rx="18" fill="#20252B"/>
+            <text x="312" y="112" font-family="Roboto" font-size="16" font-weight="700" fill="#20252B">Quote answered</text>
+            <text x="312" y="136" font-family="Roboto" font-size="13" fill="#68648C">2 min · human checked</text>
+            <text x="312" y="206" font-family="Roboto" font-size="16" font-weight="700" fill="#20252B">Prompt saved</text>
+            <text x="312" y="230" font-family="Roboto" font-size="13" fill="#68648C">+40 XP</text>
+            <text x="312" y="302" font-family="Roboto" font-size="16" font-weight="700" fill="#fff">Live room open</text>
+          </svg>
+          <div class="float a">Streak · 4 days</div>
+          <div class="float b">Badge · Prompt Pro</div>
+        </div>
+      </div>
+      <div class="tracks">
+        <article class="tilt reveal">
+          <span class="badge">Track A</span>
+          <h3 style="margin:10px 0">VA Prompting</h3>
+          <p class="lede">ChatGPT and Claude for quotes, schedules, complaints, and safer prompts.</p>
+          <div class="meta"><span class="badge">10 modules</span><span class="badge">Certificate</span></div>
+          <button class="btn">Open Track A</button>
+        </article>
+        <article class="tilt reveal">
+          <span class="badge">Track B</span>
+          <h3 style="margin:10px 0">Team Workflow</h3>
+          <p class="lede">Leads chain Grok, ChatGPT, and Claude, then review before anything is sent.</p>
+          <div class="meta"><span class="badge">Live Session</span><span class="badge">Leaderboard</span></div>
+          <button class="btn orange">Open Track B</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" id="mod">
+      <div class="lesson">
+        <nav class="side tilt">
+          <div class="kicker">Track A</div>
+          <a href="#mod">Why prompting matters</a>
+          <a class="on" href="#mod">Anatomy of a prompt</a>
+          <a href="#mod">Prompt makeovers</a>
+          <a href="#mod">Safety rules</a>
+          <div class="ringwrap" style="margin-top:16px">
+            <svg class="ring" viewBox="0 0 92 92" aria-hidden="true"><circle class="track" cx="46" cy="46" r="36"/><circle class="prog" cx="46" cy="46" r="36"/></svg>
+            <div><strong>Module 2</strong><div class="lede" style="font-size:14px">70% through the lesson</div></div>
+          </div>
+        </nav>
+        <article class="tilt">
+          <div class="kicker">Module 02 · Prompting</div>
+          <h2>Anatomy of a great prompt</h2>
+          <p class="lede">Role, context, task, format, and constraints. Answer correctly to earn XP.</p>
+          <div class="xp"><span class="badge">+80 XP</span><span class="badge">Streak safe</span></div>
+          <h3 style="margin-top:18px">Which five parts make a strong prompt?</h3>
+          <button class="opt" data-ok="0">Title, emoji, length, color, font</button>
+          <button class="opt" data-ok="1">Role, context, task, format, constraints</button>
+          <button class="opt" data-ok="0">Only the task</button>
+          <p id="quizMsg" class="lede" style="margin-top:12px"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" id="live">
+      <div class="kicker">Live Session · Host</div>
+      <h2>The C&amp;R room is live</h2>
+      <div class="livegrid" style="margin-top:16px">
+        <article class="tilt">
+          <div class="kicker">Join code</div>
+          <div style="font-size:42px;font-weight:900;letter-spacing:.12em">K7M2QP</div>
+          <div class="timer" aria-label="Countdown">
+            <svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#F0EEF6" stroke-width="10"/><circle id="timeArc" cx="60" cy="60" r="50" fill="none" stroke="#E4396E" stroke-width="10" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="40"/></svg>
+            <b id="timeNum">18</b>
+          </div>
+          <button class="btn" id="celebrate">Celebrate leaderboard</button>
+        </article>
+        <article class="tilt">
+          <div class="kicker">Question 2 · 1 / 3 answered</div>
+          <h3>Which five parts make a strong prompt?</h3>
+          <div class="bars">
+            <div>Role, context, task, format, constraints<div class="bar"><i style="width:78%"></i></div></div>
+            <div>Only the task<div class="bar"><i style="width:22%"></i></div></div>
+          </div>
+          <ol class="leaders">
+            <li><span>1 · Ava</span><span>920 XP</span></li>
+            <li><span>2 · Ben</span><span>760 XP</span></li>
+            <li><span>3 · Cara</span><span>640 XP</span></li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" id="phone">
+      <div class="phone">
+        <div class="screen">
+          <img class="logo" src="../assets/create-reach-logo-header.webp" alt="Create &amp; Reach" style="height:40px;margin-bottom:12px" />
+          <div class="kicker">Ava · K7M2QP</div>
+          <h2 style="font-size:28px;margin:8px 0">Which five parts make a strong prompt?</h2>
+          <p class="lede" style="font-size:15px">18 seconds left · 500 XP</p>
+          <button class="opt">Title, emoji, length, color, font</button>
+          <button class="opt right">Role, context, task, format, constraints</button>
+          <button class="opt">Only the task</button>
+          <button class="btn" style="width:100%;margin-top:14px">Submit answer</button>
+          <div class="xp"><span class="badge">Score 720</span><span class="badge">Badge unlocked</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+(function(){
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var tabs = document.querySelectorAll(".tabs button");
+  tabs.forEach(function(btn){
+    btn.onclick = function(){
+      tabs.forEach(function(b){ b.classList.toggle("on", b===btn); });
+      document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("on", v.id===btn.dataset.view); });
+      if(btn.dataset.view==="live") startTimer();
+    };
+  });
+
+  document.querySelectorAll(".tilt").forEach(function(card){
+    card.addEventListener("mousemove", function(e){
+      if(reduce) return;
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - .5;
+      var y = (e.clientY - r.top) / r.height - .5;
+      card.style.transform = "rotateX("+(-y*8)+"deg) rotateY("+(x*10)+"deg) translateY(-4px)";
+    });
+    card.addEventListener("mouseleave", function(){ card.style.transform = ""; });
+  });
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting) en.target.classList.add("in"); });
+  }, {threshold:.2});
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+  var canvas = document.getElementById("fx");
+  var ctx = canvas.getContext("2d");
+  var bits = [];
+  function resize(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+  addEventListener("resize", resize); resize();
+  function burst(){
+    if(reduce) return;
+    var colors = ["#E4396E","#F7931E","#68648C","#F6C4D4","#20252B"];
+    for(var i=0;i<90;i++){
+      bits.push({x:innerWidth/2, y:innerHeight/3, vx:(Math.random()-.5)*10, vy:Math.random()*-8-2, g:.18, life:70+Math.random()*30, c:colors[i%colors.length], s:4+Math.random()*5});
+    }
+  }
+  function tick(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    bits = bits.filter(function(p){ return p.life>0; });
+    bits.forEach(function(p){
+      p.vy += p.g; p.x += p.vx; p.y += p.vy; p.life--;
+      ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.s, p.s*1.4);
+    });
+    requestAnimationFrame(tick);
+  }
+  tick();
+
+  document.querySelectorAll("#mod .opt").forEach(function(btn){
+    btn.onclick = function(){
+      document.querySelectorAll("#mod .opt").forEach(function(b){ b.classList.remove("right","wrong"); });
+      if(btn.dataset.ok==="1"){
+        btn.classList.add("right");
+        document.getElementById("quizMsg").textContent = "Correct. +80 XP. The five-part formula keeps the draft useful and safe.";
+        burst();
+      } else {
+        btn.classList.add("wrong");
+        document.getElementById("quizMsg").textContent = "Not quite. A strong prompt needs all five parts.";
+      }
+    };
+  });
+
+  var left = 18, timerId = null;
+  function paintTimer(){
+    var n = document.getElementById("timeNum");
+    var arc = document.getElementById("timeArc");
+    if(!n || !arc) return;
+    n.textContent = left;
+    arc.style.strokeDashoffset = String(314 * (1 - left/30));
+  }
+  function startTimer(){
+    if(timerId) return;
+    paintTimer();
+    if(reduce) return;
+    timerId = setInterval(function(){
+      left = left>0 ? left-1 : 30;
+      paintTimer();
+    }, 1000);
+  }
+  document.getElementById("celebrate").onclick = burst;
+  window.__concept4Burst = burst;
+})();
+</script>
+</body>
+</html>

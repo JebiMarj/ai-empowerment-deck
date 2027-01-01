@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Live Session · AI Empowerment 2.0</title>
+<link rel="icon" href="assets/cnr-favicon.webp" type="image/webp" />
+<link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+<p><a id="hostLink" href="live-host.html">Open the trainer host view</a> or <a id="joinLink" href="live-join.html">join a session</a>.</p>
+<script>
+(function () {
+  var q = location.search || "";
+  document.getElementById("hostLink").href = "live-host.html" + q;
+  document.getElementById("joinLink").href = "live-join.html" + q;
+  location.replace("live-host.html" + q);
+})();
+</script>
+</body>
+</html>
