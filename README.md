@@ -6,7 +6,7 @@ The original 12-slide deck is folded into **Track A**. Track B is new material f
 
 ## Design concepts
 
-Three mockup directions live in `design-concepts/`. They do not change the current site. Open `design-concepts/concept-1.html`, `concept-2.html`, or `concept-3.html` and use the tabs for Landing, Module, and Live host.
+Mockup directions live in `design-concepts/`. They do not change the current site. Open `concept-1.html` through `concept-4.html` and use the tabs for Landing, Module, Live host, and, on concept 4, Participant.
 
 ## Open locally
 
